@@ -25,7 +25,7 @@ Or open `index.html` in a browser. There is no build step.
 - One HTML file with inline CSS and a few lines of JavaScript for the theme toggle.
 - Fonts: Fraunces (headings), IBM Plex Sans (body), IBM Plex Mono (labels), from Google Fonts.
 - Follows the visitor's light or dark setting. No trackers, cookies or analytics.
-- `.github/workflows/` publishes only the site files (`index.html`, `resume/`, `assets/`, `CNAME`, `robots.txt`, `sitemap.xml`) to GitHub Pages on every push to `main`.
+- `.github/workflows/` publishes only the site files (`index.html`, `404.html`, `favicon.ico`, `resume/`, `assets/`, `CNAME`, `robots.txt`, `sitemap.xml`) to GitHub Pages on every push to `main`.
 - Share card: `scripts/og-card.html`, rendered to `assets/og-image.png` by `scripts/export-og.sh`.
 
 ## Identity
