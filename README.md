@@ -8,7 +8,7 @@ Source for **[coinupbtc.com](https://coinupbtc.com/)**, the hiring homepage for 
 
 - **Helix QMS Desk** first, the 90-second browser demo ([repo](https://github.com/Coinupbtc/helix-qms-desk)).
 - **Case files** written like corrective actions (found, root cause, fix, verified). Each links its public evidence, or says plainly when the evidence is private.
-- **The lab**: two NVIDIA DGX Spark machines, with links to [coinupbtc.xyz](https://coinupbtc.xyz/) and the public repos.
+- **The lab**: NVIDIA DGX Spark cluster at home, with a locally-rendered hardware reel and links to [coinupbtc.xyz](https://coinupbtc.xyz/), [Local AI Studio](https://coinupbtc.xyz/studio/), and the public repos.
 - Skills and contact.
 
 ## Run it locally

@@ -493,6 +493,24 @@
 
     /* Lab Section */
     .lab { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 2rem 3rem; align-items: start; }
+    .lab-reel {
+      margin-top: 1.25rem; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--rule-strong); background: var(--surface); box-shadow: var(--shadow-card);
+    }
+    .lab-reel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--rule);
+      background: var(--surface-2); font: 600 0.68rem/1.2 var(--font-mono); color: var(--mute);
+    }
+    .lab-reel-head button {
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--rule-strong);
+      border-radius: 5px; padding: 3px 8px; font: 600 0.68rem/1.2 var(--font-mono); cursor: pointer;
+    }
+    .lab-reel video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #050807; }
+    .lab-reel-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+      padding: 0.65rem 0.85rem; border-top: 1px solid var(--rule); font-size: 0.86rem; color: var(--mute);
+    }
     .lab-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
     .lab-list li {
       padding: 0.95rem 1.1rem; border-radius: 10px;
@@ -588,9 +606,10 @@
     .cmd-item[aria-selected="true"], .cmd-item:hover { background: var(--accent-soft); color: var(--accent); }
     .cmd-item small { font: 500 0.72rem/1 var(--font-mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; }
 
-    /* Reveal Animation */
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 460ms ease, transform 460ms ease; }
-    .reveal.in { opacity: 1; transform: none; }
+    /* Reveal Animation (progressive: visible by default, never hides jumped/scrolled-past sections) */
+    .reveal { opacity: 1; transform: none; transition: opacity 380ms ease, transform 380ms ease; }
+    .reveal.pre { opacity: 0; transform: translateY(12px); }
+    .reveal.pre.in { opacity: 1; transform: none; }
 
     @media (max-width: 920px) {
       .hero, .feature, .lab { grid-template-columns: minmax(0, 1fr); }
@@ -610,7 +629,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .led { animation: none; }
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .reveal, .reveal.pre { opacity: 1; transform: none; transition: none; }
       * { transition-duration: 0.001ms !important; }
     }
     @media print {
@@ -624,7 +643,7 @@
       .header-bar { position: static; background: #fff; border-bottom: 1px solid #ccc; }
       .hero { grid-template-columns: 1fr; padding-block: 12pt; }
       .case, .principle-card, .skill-box, .contact { break-inside: avoid; box-shadow: none !important; }
-      .reveal { opacity: 1 !important; transform: none !important; }
+      .reveal, .reveal.pre { opacity: 1 !important; transform: none !important; }
       a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }
       .top nav a::after, .shot-frame::after { content: none; }
     }
@@ -690,7 +709,7 @@
               <button class="copy-btn" type="button" data-copy="coinupbtc@gmail.com">Copy</button>
             </span>
           </div>
-          <p class="aside">Off the clock I build things you can play with: <a href="https://coinupbtc.com/arcade/">an arcade of 22 phone-first games</a>, <a href="https://coinupbtc.com/bitcoin-blockfield/">a live Bitcoin block war</a>, <a href="https://coinupbtc.com/falling-sand/">a falling-sand chemistry set</a>, <a href="https://coinupbtc.com/gravity-lander/">a lunar lander for your thumb</a>. <a href="https://coinupbtc.xyz/">The lab →</a></p>
+          <p class="aside">Off the clock I build things you can play with: <a href="https://coinupbtc.com/arcade/">an arcade of 22 phone-first games</a>, <a href="https://coinupbtc.xyz/studio/">a local AI film/music/art studio</a>, <a href="https://coinupbtc.com/bitcoin-blockfield/">a live Bitcoin block war</a>, <a href="https://coinupbtc.com/falling-sand/">falling sand</a>, <a href="https://coinupbtc.com/gravity-lander/">a lunar lander</a>. <a href="https://coinupbtc.xyz/">The lab →</a></p>
         </div>
 
         <aside class="cal-widget" id="cal-widget" aria-label="Interactive calibration sticker versus certificate check">
@@ -949,8 +968,22 @@
             <h2 id="lab-h">Things I build at home, tested like parts</h2>
             <p>I build things people can play with: browser games, a live Bitcoin block war, a falling-sand chemistry set. Every game goes through the same public quality checklist before it reaches the shelf, and one that hasn’t passed yet says so on its card.</p>
             <p>I also run AI models on NVIDIA DGX Spark machines at home and tune them the way I’d qualify equipment: record a baseline, change one thing, measure again. Three of my fixes to the serving engine are now upstream. Speed isn’t the test: turning off the model’s step-by-step "thinking" made replies much faster, but a blind comparison on my own questions preferred thinking on <span class="num">8</span> times out of <span class="num">9</span>, so it’s back on.</p>
+            <div class="lab-reel">
+              <div class="lab-reel-head">
+                <span>LOCAL RENDER · FOUR SPARKS (MINIMAX H3 · 13.5 s)</span>
+                <button type="button" id="com-vid-mute">Unmute 🔊</button>
+              </div>
+              <video id="com-lab-vid" autoplay muted loop playsinline preload="metadata" poster="assets/media/four-sparks.webp">
+                <source src="assets/media/four-sparks.mp4" type="video/mp4">
+              </video>
+              <div class="lab-reel-foot">
+                <span>Rendered locally on the Sparks — zero cloud APIs.</span>
+                <a href="https://coinupbtc.xyz/studio/">Open Local AI Studio ↗</a>
+              </div>
+            </div>
           </div>
           <ul class="lab-list">
+            <li class="spotlight"><a href="https://coinupbtc.xyz/studio/">Local AI Studio (films, music &amp; 2.7K art)</a><p>4 MiniMax H3 short films, 4 original MiniMax Music 3 tracks with a live Web Audio FFT analyzer, and 6 native 2752×1536 stills — all rendered locally.</p></li>
             <li class="spotlight"><a href="https://coinupbtc.com/arcade/">The Arcade</a><p>22 browser games, phone-first, each held to the same public quality checklist. Every card says whether its game passed.</p></li>
             <li class="spotlight"><a href="https://coinupbtc.xyz/#play">Play &amp; The Bench (coinupbtc.xyz)</a><p>Blockfield, falling sand, lunar lander, moiré bench, render-cost, speculative decoding, memory packer and context carry — live in your browser.</p></li>
             <li class="spotlight"><a href="https://github.com/Coinupbtc/agent-lights">Agent Lights</a><p>Always-on-top desktop status pill for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Grok, Hermes). Click to jump to your terminal.</p></li>
@@ -1124,6 +1157,16 @@
       });
 
       /* Copy Email Buttons */
+      var comVid = document.getElementById('com-lab-vid');
+      var comMute = document.getElementById('com-vid-mute');
+      if (comVid && comMute) {
+        if (reduced) { comVid.pause(); comVid.removeAttribute('autoplay'); }
+        comMute.addEventListener('click', function () {
+          comVid.muted = !comVid.muted;
+          if (!comVid.muted) comVid.play().catch(function () {});
+          comMute.textContent = comVid.muted ? 'Unmute 🔊' : 'Mute 🔇';
+        });
+      }
       document.querySelectorAll('[data-copy]').forEach(function (b) {
         b.addEventListener('click', function () {
           var val = b.getAttribute('data-copy');
@@ -1137,16 +1180,35 @@
         });
       });
 
-      /* Scroll Reveal */
+      /* Scroll Reveal (never leaves anchor-jumped or scrolled-past elements hidden) */
+      var revEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      function sweepReveal() {
+        var cutoff = window.innerHeight + 40;
+        revEls.forEach(function (el) {
+          if (el.classList.contains('pre') && !el.classList.contains('in')) {
+            if (el.getBoundingClientRect().top <= cutoff) el.classList.add('in');
+          }
+        });
+      }
       if (!reduced && 'IntersectionObserver' in window) {
+        var initCut = window.innerHeight - 20;
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
-            if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+            if (en.isIntersecting || en.boundingClientRect.top <= window.innerHeight) {
+              en.target.classList.add('in');
+              io.unobserve(en.target);
+            }
           });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-      } else {
-        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        }, { threshold: 0.01 });
+        revEls.forEach(function (el) {
+          if (el.getBoundingClientRect().top > initCut) {
+            el.classList.add('pre');
+            io.observe(el);
+          }
+        });
+        window.addEventListener('scroll', sweepReveal, { passive: true });
+        window.addEventListener('hashchange', sweepReveal);
+        window.addEventListener('resize', sweepReveal, { passive: true });
       }
 
       /* Live 8-Point IQ/OQ Page Verification Console */
@@ -1217,6 +1279,7 @@
       var cmdIdx = 0;
       var commands = [
         { label: 'Run Live 8-Point IQ/OQ Self-Check', tag: 'Action', run: function () { closeAll(); openIQ(); } },
+        { label: 'Open Local AI Studio (4 films, 4 songs + FFT, 6 2.7K stills)', tag: 'Studio', href: 'https://coinupbtc.xyz/studio/' },
         { label: 'Open Helix QMS Desk (90-second demo)', tag: 'Live Demo', href: 'https://coinupbtc.com/helix-qms-desk/' },
         { label: 'Open The Arcade (22 browser games)', tag: 'Play', href: 'https://coinupbtc.com/arcade/' },
         { label: 'Open The Lab (coinupbtc.xyz)', tag: 'Lab', href: 'https://coinupbtc.xyz/' },

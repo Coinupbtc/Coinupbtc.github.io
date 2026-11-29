@@ -28,11 +28,12 @@ jobs:
       # Publish the site files only; README, scripts and ops notes stay in the repo.
       - name: Stage site files
         run: |
-          mkdir -p _site/assets/projects
+          mkdir -p _site/assets/projects _site/assets/media
           cp index.html 404.html favicon.ico CNAME robots.txt sitemap.xml .nojekyll _site/
           cp -r resume _site/
           cp assets/favicon.svg assets/favicon-32.png assets/apple-touch-icon.png assets/og-image.png _site/assets/
           cp assets/projects/*.webp _site/assets/projects/
+          cp assets/media/* _site/assets/media/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
