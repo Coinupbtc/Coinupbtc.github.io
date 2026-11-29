@@ -2,77 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Not found · Coinupbtc</title>
-  <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Coinupbtc</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#040507">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('coinupbtc-theme'); } catch (e) {}
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --paper: #f3f6f4; --surface: #ffffff; --ink: #0f1715; --mute: #51615c; --rule: rgba(15,23,21,0.12); --accent: #09684e; --flag: #b84216; --grid-dot: rgba(15,23,21,0.08); }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { --paper: #080c0b; --surface: #101815; --ink: #ebf2ee; --mute: #889b94; --rule: rgba(190,225,212,0.12); --accent: #3ee8a8; --flag: #fb8554; --grid-dot: rgba(145,210,185,0.11); }
-    }
-    :root[data-theme="dark"] { --paper: #080c0b; --surface: #101815; --ink: #ebf2ee; --mute: #889b94; --rule: rgba(190,225,212,0.12); --accent: #3ee8a8; --flag: #fb8554; --grid-dot: rgba(145,210,185,0.11); }
+    :root { --bg: #040507; --card: #0b0e15; --ink: #f4f6fa; --ink-2: #b4bccb; --mute: #7c879b; --line: rgba(255,255,255,0.09); --accent: #10f5a0; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0; background-color: var(--paper); color: var(--ink);
-      background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
-      background-size: 28px 28px;
-      font: 400 17px/1.6 "IBM Plex Sans", system-ui, sans-serif;
-    }
-    .wrap { max-width: 1152px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 32px); }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); }
-    header a { color: var(--ink); text-decoration: none; }
-    .brand { font: 600 19px/1 "Fraunces", Georgia, serif; }
-    nav { display: flex; gap: 20px; font-size: 15px; }
-    nav a:hover { color: var(--accent); }
-    main { padding: clamp(56px, 10vw, 104px) 0 80px; }
-    .label { font: 600 12px/1.2 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--flag); margin: 0 0 18px; }
-    h1 { font: 600 clamp(38px, 6.5vw, 60px)/1.06 "Fraunces", Georgia, serif; letter-spacing: -.015em; margin: 0 0 18px; max-width: 16ch; }
-    p.lede { max-width: 44ch; color: var(--mute); margin: 0 0 36px; }
-    ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); max-width: 720px; overflow: hidden; }
-    li + li { border-top: 1px solid var(--rule); }
-    li a { display: flex; justify-content: space-between; gap: 16px; padding: 15px 18px; color: var(--ink); text-decoration: none; }
-    li a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
-    li a:hover span:first-child, li a:focus-visible span:first-child { color: var(--accent); }
-    li span:first-child { font-weight: 600; }
-    li span:last-child { color: var(--mute); font-size: 15px; text-align: right; }
-    .btn { display: inline-block; margin-top: 32px; background: var(--accent); color: var(--paper); padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-    @media (max-width: 520px) { nav a.hide { display: none; } li a { flex-direction: column; gap: 2px; } li span:last-child { text-align: left; } }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", system-ui, sans-serif; min-height: 100vh; display: grid; place-items: center; }
+    main { width: min(640px, 100%); padding: 2.5rem 1.5rem; }
+    .code { font: 600 0.75rem/1 "JetBrains Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.9rem; }
+    h1 { margin: 0; font: 700 clamp(2rem, 1.4rem + 2.5vw, 3.1rem)/1 "Space Grotesk", sans-serif; letter-spacing: -0.04em; }
+    p { margin: 1rem 0 0; color: var(--ink-2); line-height: 1.6; }
+    ul { list-style: none; margin: 1.8rem 0; padding: 0; border-top: 1px solid var(--line); }
+    li a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.95rem 0.6rem; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: background 150ms ease; }
+    li a:hover { background: rgba(255,255,255,0.03); color: var(--accent); }
+    li small { font: 500 0.7rem/1 "JetBrains Mono", monospace; color: var(--mute); text-transform: uppercase; }
+    .btn { display: inline-flex; padding: 0.78rem 1.3rem; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 600 0.85rem/1 "Space Grotesk", sans-serif; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="/">Coinupbtc</a>
-      <nav aria-label="Site"><a href="/#work">Work</a><a class="hide" href="/arcade/">Arcade</a><a href="https://coinupbtc.xyz/">Lab</a><a href="/#contact">Contact</a></nav>
-    </header>
-    <main>
-      <p class="label">404 · nonconformance</p>
-      <h1>This page doesn’t match its record.</h1>
-      <p class="lede">The link points at something that isn’t here. Everything that is, is one click away.</p>
-      <ul>
-        <li><a href="/"><span>Home</span><span>Quality engineer, case files</span></a></li>
-        <li><a href="/helix-qms-desk/"><span>Helix QMS Desk</span><span>A 90-second quality demo</span></a></li>
-        <li><a href="/arcade/"><span>The Arcade</span><span>22 browser games</span></a></li>
-        <li><a href="/bitcoin-blockfield/"><span>Blockfield</span><span>Live Bitcoin, as a block war</span></a></li>
-        <li><a href="/teachers-book/"><span>Teachers B00k</span><span>Offline gradebook PWA</span></a></li>
-        <li><a href="https://coinupbtc.xyz/studio/"><span>Local AI Studio</span><span>Films, music and 2.7K art rendered at home</span></a></li>
-        <li><a href="https://coinupbtc.xyz/"><span>The lab</span><span>Toys and things I measured</span></a></li>
-      </ul>
-      <a class="btn" href="/">Back to coinupbtc.com</a>
-    </main>
-  </div>
+  <main>
+    <p class="code">ERROR 404 · RECORD NOT FOUND</p>
+    <h1>That path isn’t on coinupbtc.com.</h1>
+    <p>Every live surface is indexed below.</p>
+    <ul>
+      <li><a href="/"><span>Quality Engineering Dossier</span><small>Home</small></a></li>
+      <li><a href="/helix-qms-desk/"><span>Helix QMS Desk</span><small>90s Demo</small></a></li>
+      <li><a href="/arcade/"><span>The Arcade (22 games)</span><small>Play</small></a></li>
+      <li><a href="/bitcoin-blockfield/"><span>Blockfield</span><small>Live Mempool</small></a></li>
+      <li><a href="/teachers-book/"><span>Teachers B00k</span><small>Offline PWA</small></a></li>
+      <li><a href="https://coinupbtc.xyz/studio/"><span>Local AI Studio</span><small>Films · Audio · 2.7K</small></a></li>
+      <li><a href="https://coinupbtc.xyz/"><span>The Lab</span><small>coinupbtc.xyz</small></a></li>
+    </ul>
+    <a class="btn" href="/">Back to coinupbtc.com →</a>
+  </main>
 </body>
 </html>
