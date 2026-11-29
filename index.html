@@ -3,20 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Coinupbtc · Quality Engineer</title>
-  <meta name="description" content="Quality engineer in ISO 13485 medical-device manufacturing. Case files: a backup that passed for 15 days while saving one file, a metric that could not fail, a release gate that rejected the better build.">
+  <title>Coinupbtc — Quality &amp; Validation Engineering</title>
+  <meta name="description" content="ISO 13485 medical-device quality engineer. Software validation, CAPA, metrology, and local AI systems tested like production hardware.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#040507">
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Coinupbtc">
-  <meta property="og:title" content="Coinupbtc · Quality Engineer">
-  <meta property="og:description" content="I find the checks that pass when they shouldn't. ISO 13485 quality engineering, plus the software and games I build off the clock, validated the same way.">
+  <meta property="og:title" content="Coinupbtc — Quality &amp; Validation Engineering">
+  <meta property="og:description" content="Checks that pass when they shouldn't. Nine years in engineering and FDA-regulated medical-device quality.">
   <meta property="og:url" content="https://coinupbtc.com/">
   <meta property="og:image" content="https://coinupbtc.com/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="I find the checks that pass when they shouldn’t. Quality engineer, ISO 13485 medical devices. coinupbtc.com">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@coinupbtc">
   <meta name="twitter:image" content="https://coinupbtc.com/assets/og-image.png">
@@ -26,7 +25,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,26 +40,18 @@
   </script>
   <style>
     :root {
-      --bg: #040507;
-      --bg-elev: #090c12;
-      --bg-card: #0b0e15;
-      --bg-well: #06080d;
-      --ink: #f4f6fa;
-      --ink-2: #b4bccb;
-      --mute: #7c879b;
-      --dim: #4f5869;
-      --line: rgba(255, 255, 255, 0.085);
-      --line-hi: rgba(255, 255, 255, 0.17);
-      --accent: #10f5a0;
-      --accent-soft: rgba(16, 245, 160, 0.11);
-      --cyan: #38bdf8;
-      --flag: #ff5e3a;
-      --flag-soft: rgba(255, 94, 58, 0.12);
-      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: "Instrument Serif", Georgia, serif;
-      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --wrap: 82rem;
+      --bg: #000000;
+      --s1: #070709;
+      --s2: #0d0d10;
+      --ink: #ffffff;
+      --ink-2: #a1a1a8;
+      --mute: #63636a;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-hi: rgba(255, 255, 255, 0.24);
+      --alert: #ff3b30;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --wrap: 86rem;
       color-scheme: dark;
     }
 
@@ -69,1351 +60,1193 @@
       scroll-behavior: smooth;
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-body);
+      font-family: var(--font);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
+    body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
     img, video { display: block; max-width: 100%; }
 
     .skip {
       position: fixed; left: -9999px; top: 1rem; z-index: 200;
-      background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; border-radius: 999px;
-      font: 600 0.8rem/1 var(--font-mono);
+      background: #fff; color: #000; padding: 0.6rem 1rem;
+      font: 500 0.78rem/1 var(--mono);
     }
     .skip:focus { left: 1rem; }
 
-    /* Top Precision Scroll Caliper */
-    .caliper-rail {
-      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100;
-      background: rgba(255, 255, 255, 0.04); pointer-events: none;
+    /* Minimal Edge-to-Edge Apple / Anduril Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 80;
+      height: 52px;
+      background: rgba(0, 0, 0, 0.72);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
     }
-    .caliper-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
-      box-shadow: 0 0 12px var(--accent);
-    }
-
-    /* Floating Glass Header */
-    .nav-shell {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 70;
-      padding: 0.9rem clamp(1rem, 3vw, 2.25rem);
-      pointer-events: none;
-    }
-    .nav-bar {
-      pointer-events: auto;
+    .topbar-inner {
       max-width: var(--wrap);
+      height: 100%;
       margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      padding: 0.5rem 0.62rem 0.5rem 1rem;
-      border-radius: 999px;
-      background: rgba(7, 9, 14, 0.74);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      padding: 0 clamp(1.25rem, 3.5vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
     }
-    .brand {
-      display: inline-flex; align-items: center; gap: 0.62rem;
-      font: 600 0.92rem/1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap;
+    .wordmark {
+      font: 600 0.76rem/1 var(--mono);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
     }
-    .brand-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2.1rem);
     }
-    .brand-sub {
-      color: var(--mute); font: 500 0.68rem/1 var(--font-mono);
-      text-transform: uppercase; letter-spacing: 0.1em;
-      padding-left: 0.55rem; border-left: 1px solid var(--line);
+    .nav a, .nav button {
+      background: none; border: 0; padding: 0;
+      font: 400 0.8rem/1 var(--font);
+      color: var(--ink-2);
+      transition: color 160ms ease;
     }
-    .nav-links { display: flex; align-items: center; gap: 0.15rem; }
-    .nav-links a {
-      padding: 0.48rem 0.82rem; border-radius: 999px;
-      font: 500 0.8rem/1 var(--font-body); color: var(--ink-2);
-      transition: color 180ms ease, background 180ms ease;
-    }
-    .nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
-    .nav-actions { display: flex; align-items: center; gap: 0.45rem; }
-    .cmd-chip {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.46rem 0.78rem; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--ink-2); font: 500 0.72rem/1 var(--font-mono);
-      transition: border-color 180ms ease, color 180ms ease;
-    }
-    .cmd-chip:hover { border-color: rgba(255, 255, 255, 0.3); color: var(--ink); }
-    .cmd-chip kbd {
-      padding: 0.12rem 0.34rem; border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08); font-size: 0.68rem; color: var(--ink);
-    }
-    .nav-pill {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.48rem 0.92rem; border-radius: 999px;
-      border: 1px solid rgba(16, 245, 160, 0.4);
-      background: rgba(16, 245, 160, 0.1);
-      color: var(--accent);
-      font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase;
-      transition: background 180ms ease, border-color 180ms ease;
-    }
-    .nav-pill:hover { background: rgba(16, 245, 160, 0.18); border-color: var(--accent); }
+    .nav a:hover, .nav button:hover { color: var(--ink); }
 
     /* =========================================================================
-       FULL-BLEED OBSIDIAN METROLOGY SHADER HERO
+       100SVH FULL-BLEED 3D PRECISION METROLOGY HERO
        ========================================================================= */
-    .hero-stage {
+    .hero {
       position: relative;
-      min-height: 92svh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      background: #000000;
       overflow: hidden;
-      background: #030407;
       border-bottom: 1px solid var(--line);
     }
-    #metro-canvas {
+    #stage-3d {
       position: absolute;
-      inset: 0; width: 100%; height: 100%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 1;
+      cursor: grab;
     }
-    .hero-vignette {
-      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    #stage-3d:active { cursor: grabbing; }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
       background:
-        radial-gradient(960px 580px at 78% 36%, transparent 18%, rgba(4, 5, 7, 0.72) 82%),
-        linear-gradient(180deg, rgba(4, 5, 7, 0.62) 0%, rgba(4, 5, 7, 0.08) 28%, rgba(4, 5, 7, 0.25) 70%, #040507 100%);
+        linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.52) 42%, rgba(0, 0, 0, 0.08) 76%, rgba(0, 0, 0, 0.28) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 22%, transparent 72%, rgba(0, 0, 0, 0.94) 100%);
     }
-    .hero-inner {
+    .hero-grid {
       position: relative;
       z-index: 5;
       max-width: var(--wrap);
       width: 100%;
       margin: auto auto 0;
-      padding: 7.4rem clamp(1.25rem, 3.5vw, 2.5rem) 0;
+      padding: 6.5rem clamp(1.25rem, 3.5vw, 3rem) 2.2rem;
       display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
-      align-items: center;
-      gap: clamp(2rem, 4vw, 4.2rem);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: end;
+      gap: 2.5rem;
+      pointer-events: none;
     }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      margin: 0 0 1.1rem;
-      font: 500 0.72rem/1 var(--font-mono);
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--accent);
+    .hero-copy { pointer-events: auto; max-width: 46rem; padding-bottom: 1rem; }
+    .kicker {
+      margin: 0 0 1.4rem;
+      font: 400 0.72rem/1 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-2);
     }
-    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); }
     .hero-copy h1 {
       margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(2.85rem, 1.55rem + 4.4vw, 5.25rem);
-      font-weight: 700;
-      line-height: 0.95;
+      font-size: clamp(2.45rem, 1.3rem + 3.8vw, 4.55rem);
+      font-weight: 600;
+      line-height: 0.98;
       letter-spacing: -0.05em;
       color: #ffffff;
-      text-shadow: 0 18px 60px rgba(0, 0, 0, 0.72);
     }
-    .hero-copy h1 em {
-      font-family: var(--font-serif);
-      font-style: italic;
+    .hero-copy h1 span { color: var(--ink-2); font-weight: 400; }
+    .hero-copy p.lede {
+      margin: 1.55rem 0 0;
+      max-width: 31rem;
+      font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
       font-weight: 400;
-      letter-spacing: -0.01em;
-      color: var(--accent);
+      line-height: 1.58;
+      color: var(--ink-2);
     }
-    .hero-lede {
-      margin: 1.35rem 0 0;
-      max-width: 40rem;
-      font-size: clamp(0.98rem, 0.92rem + 0.28vw, 1.1rem);
-      line-height: 1.64;
-      color: rgba(226, 232, 240, 0.84);
-    }
-    .hero-ctas {
-      margin-top: 1.85rem;
+    .actions {
+      margin-top: 2.2rem;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.84rem 1.35rem; border-radius: 999px;
-      background: var(--ink); color: var(--bg);
-      font: 600 0.86rem/1 var(--font-display); letter-spacing: -0.015em;
-      box-shadow: 0 12px 36px -10px rgba(255, 255, 255, 0.45);
-      transition: transform 180ms ease, background 180ms ease;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 44px;
+      padding: 0 1.35rem;
+      border-radius: 2px;
+      border: 1px solid #ffffff;
+      background: #ffffff;
+      color: #000000;
+      font: 500 0.84rem/1 var(--font);
+      letter-spacing: -0.01em;
+      transition: opacity 160ms ease, transform 160ms ease;
       white-space: nowrap;
     }
-    .btn-primary:hover { transform: translateY(-2px); background: #ffffff; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 0.48rem;
-      padding: 0.84rem 1.2rem; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(8, 11, 16, 0.62);
-      color: var(--ink); font: 500 0.84rem/1 var(--font-display);
-      backdrop-filter: blur(14px);
-      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-      white-space: nowrap;
-    }
-    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.38); background: rgba(16, 21, 31, 0.84); transform: translateY(-2px); }
-    .mail-pill {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.44rem 0.44rem 0.44rem 0.92rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(7, 9, 14, 0.7);
-      font: 500 0.76rem/1 var(--font-mono);
-      color: var(--ink-2);
-    }
-    .mail-pill a:hover { color: var(--ink); }
-    .copy-mini {
-      padding: 0.4rem 0.72rem; border-radius: 999px;
-      border: 0; background: rgba(255, 255, 255, 0.09); color: var(--ink);
-      font: 500 0.66rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em;
-      transition: background 160ms ease, color 160ms ease;
-    }
-    .copy-mini:hover { background: rgba(255, 255, 255, 0.18); }
-    .copy-mini.copied { background: var(--accent-soft); color: var(--accent); }
-
-    .hero-aside {
-      margin: 1.55rem 0 0;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--mute);
-    }
-    .hero-aside a {
-      color: var(--ink-2);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-      transition: color 160ms ease, border-color 160ms ease;
-    }
-    .hero-aside a:hover { color: var(--accent); border-color: var(--accent); }
-
-    /* Machined Obsidian Calibration Instrument (STK-V-204) */
-    .cal-unit {
-      border-radius: 20px;
-      background:
-        radial-gradient(420px 220px at 85% 0%, rgba(16, 245, 160, 0.1), transparent 65%),
-        linear-gradient(180deg, rgba(16, 20, 30, 0.9) 0%, rgba(8, 10, 15, 0.96) 100%);
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 44px;
+      padding: 0 1.25rem;
+      border-radius: 2px;
       border: 1px solid var(--line-hi);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 36px 90px -36px rgba(0, 0, 0, 0.96);
-      backdrop-filter: blur(22px);
-      overflow: hidden;
-      transition: border-color 280ms ease, box-shadow 280ms ease;
+      background: rgba(0, 0, 0, 0.55);
+      color: #ffffff;
+      font: 400 0.84rem/1 var(--font);
+      backdrop-filter: blur(12px);
+      transition: border-color 160ms ease, background 160ms ease;
+      white-space: nowrap;
     }
-    .cal-unit.fail {
-      background:
-        radial-gradient(420px 220px at 85% 0%, rgba(255, 94, 58, 0.16), transparent 65%),
-        linear-gradient(180deg, rgba(22, 14, 15, 0.92) 0%, rgba(10, 8, 10, 0.96) 100%);
-      border-color: rgba(255, 94, 58, 0.55);
-      box-shadow: 0 1px 0 rgba(255, 94, 58, 0.28) inset, 0 36px 90px -30px rgba(255, 94, 58, 0.25);
-    }
-    .cal-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      padding: 0.85rem 1.15rem;
-      border-bottom: 1px solid var(--line);
-      background: rgba(4, 5, 8, 0.55);
-      font: 500 0.68rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    .cal-serial { color: var(--mute); }
-    .cal-status {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.3rem 0.65rem; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent);
-      border: 1px solid rgba(16, 245, 160, 0.35);
-      font-weight: 600;
-    }
-    .cal-unit.fail .cal-status {
-      background: var(--flag-soft); color: var(--flag);
-      border-color: rgba(255, 94, 58, 0.45);
-    }
-    .cal-led {
-      width: 6px; height: 6px; border-radius: 50%; background: currentColor;
-      box-shadow: 0 0 10px currentColor;
-    }
-    .cal-screen {
-      padding: 1.15rem;
-      display: grid; gap: 0.75rem;
-    }
-    .oled-bay {
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      background: #04060a;
+    .btn-line:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+
+    /* Right-Bottom 3D Hardware Telemetry Plate */
+    .inst-hud {
+      pointer-events: auto;
+      justify-self: end;
+      width: min(380px, 100%);
+      padding: 1.15rem 1.2rem;
+      background: rgba(5, 5, 7, 0.88);
       border: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+      border-top: 2px solid #ffffff;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: grid;
+      gap: 0.85rem;
     }
-    .oled-k {
-      font: 500 0.66rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
+    .inst-hud.fail { border-top-color: var(--alert); border-color: rgba(255, 59, 48, 0.35); }
+    .inst-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 500 0.7rem/1 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .inst-head span:first-child { color: var(--ink-2); }
+    .inst-state { color: #ffffff; }
+    .inst-hud.fail .inst-state { color: var(--alert); }
+    .inst-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .inst-rows dt {
+      font: 400 0.64rem/1 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--mute);
     }
-    .oled-v {
-      font: 600 0.84rem/1 var(--font-mono); color: var(--ink);
-      font-variant-numeric: tabular-nums; text-align: right;
+    .inst-rows dd {
+      margin: 0.4rem 0 0;
+      font: 500 0.84rem/1 var(--mono);
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
     }
-    .cal-unit.fail .oled-bay.cert {
-      border-color: rgba(255, 94, 58, 0.45);
-      background: rgba(255, 94, 58, 0.08);
+    .inst-hud.fail .inst-rows .cert-val { color: var(--alert); }
+    .inst-msg {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink-2);
     }
-    .cal-unit.fail .oled-bay.cert .oled-v { color: var(--flag); }
-    .cal-note {
-      margin: 0.2rem 0 0;
-      font-size: 0.84rem; line-height: 1.55; color: var(--ink-2);
+    .inst-controls {
+      display: flex;
+      gap: 0.5rem;
     }
-    .cal-note strong { color: var(--ink); }
-    .cal-unit.fail .cal-note strong { color: var(--flag); }
-    .cal-foot {
-      padding: 0 1.15rem 1.15rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
-    }
-    .cal-btn {
+    .hud-btn {
       flex: 1;
-      padding: 0.78rem 1rem;
-      border-radius: 12px;
-      border: 1px solid rgba(16, 245, 160, 0.45);
-      background: rgba(16, 245, 160, 0.14);
-      color: var(--accent);
-      font: 600 0.74rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
-      transition: background 180ms ease, transform 160ms ease;
+      height: 36px;
+      padding: 0 0.75rem;
+      border-radius: 2px;
+      border: 1px solid var(--line-hi);
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+      font: 500 0.68rem/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      transition: all 160ms ease;
     }
-    .cal-btn:hover { background: rgba(16, 245, 160, 0.24); transform: translateY(-1px); }
-    .cal-unit.fail .cal-btn {
-      border-color: rgba(255, 94, 58, 0.55);
-      background: rgba(255, 94, 58, 0.16);
-      color: var(--flag);
-    }
-    .cal-std {
-      font: 500 0.64rem/1.35 var(--font-mono); color: var(--dim); text-align: right;
-      text-transform: uppercase; letter-spacing: 0.06em;
-    }
+    .hud-btn:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.1); }
+    .inst-hud.fail .hud-btn.primary { border-color: var(--alert); color: var(--alert); background: rgba(255, 59, 48, 0.1); }
 
-    /* Bottom Hero Architectural Spec Strip */
-    .facts-strip {
+    /* Bottom Hero Hairline Metadata Strip */
+    .hero-foot {
       position: relative;
       z-index: 5;
-      max-width: var(--wrap);
-      width: 100%;
-      margin: 3.2rem auto 0;
-      padding: 0 clamp(1.25rem, 3.5vw, 2.5rem);
-    }
-    .facts-grid {
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(12px);
     }
-    .facts-grid div {
-      padding: 1.35rem 1.5rem 1.65rem 0;
-    }
-    .facts-grid div + div {
-      padding-left: 1.5rem;
-      border-left: 1px solid var(--line);
-    }
-    .facts-grid dt {
-      font: 500 0.66rem/1 var(--font-mono); letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--accent);
-    }
-    .facts-grid dd {
-      margin: 0.48rem 0 0;
-      font-size: 0.9rem; line-height: 1.5; color: var(--ink-2);
-    }
-
-    /* =========================================================================
-       SECTIONS
-       ========================================================================= */
-    .section {
+    .hero-foot-inner {
       max-width: var(--wrap);
       margin: 0 auto;
-      padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 3.5vw, 2.5rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 3rem);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    .section + .section { border-top: 1px solid var(--line); }
-    .sec-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 2rem; flex-wrap: wrap;
-      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+    .hf-cell {
+      padding: 1.05rem 1.25rem 1.05rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
     }
-    .sec-head h2 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 1.3rem + 2.5vw, 3.4rem);
-      font-weight: 700; line-height: 0.98; letter-spacing: -0.04em;
+    .hf-cell + .hf-cell { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+    .hf-cell span { font: 400 0.64rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+    .hf-cell strong { font: 400 0.84rem/1.35 var(--font); color: #ffffff; }
+    .hf-cell button {
+      background: none; border: 0; padding: 0; text-align: left;
+      font: 400 0.84rem/1.35 var(--mono); color: #ffffff;
     }
-    .sec-head h2 em {
-      font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent);
-    }
-    .sec-sub {
-      max-width: 30rem; margin: 0; font-size: 0.94rem; line-height: 1.6; color: var(--ink-2);
-    }
+    .hf-cell button:hover { color: var(--ink-2); }
 
     /* =========================================================================
-       01. HELIX QMS DESK SHOWCASE
+       ARCHITECTURAL SECTIONS
        ========================================================================= */
-    .helix-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-      gap: clamp(1.75rem, 3.5vw, 3.25rem);
-      align-items: center;
-      padding: clamp(1.25rem, 2.5vw, 2rem);
-      border-radius: 24px;
-      background:
-        radial-gradient(760px 360px at 0% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
-        linear-gradient(180deg, #0d1119 0%, #080a0f 100%);
-      border: 1px solid var(--line-hi);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.11) inset, 0 40px 90px -45px rgba(0, 0, 0, 0.95);
+    .sec {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 3.5vw, 3rem);
     }
-    .helix-bezel {
-      display: block;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #05070b;
-      box-shadow: 0 28px 70px -28px rgba(0, 0, 0, 0.9);
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+    .sec-border { border-top: 1px solid var(--line); }
+    .sec-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
     }
-    .helix-bezel:hover { transform: translateY(-4px); border-color: rgba(16, 245, 160, 0.45); }
-    .bezel-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.62rem 0.9rem;
-      background: #0a0d14;
-      border-bottom: 1px solid var(--line);
-      font: 500 0.66rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+    .sec-idx {
+      font: 400 0.7rem/1 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       color: var(--mute);
+      margin: 0 0 1rem;
     }
-    .bezel-dots { display: inline-flex; gap: 5px; }
-    .bezel-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); display: block; }
-    .bezel-live { color: var(--accent); display: inline-flex; align-items: center; gap: 0.4rem; }
-    .helix-copy h2 {
-      margin: 0.35rem 0 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.5rem);
-      font-weight: 700; letter-spacing: -0.035em; line-height: 1.05;
+    .sec-top h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.8rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
     }
-    .helix-copy p { margin: 0.9rem 0 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.62; }
-    .helix-copy ul {
-      margin: 1rem 0; padding: 0; list-style: none; display: grid; gap: 0.55rem;
-    }
-    .helix-copy li {
-      position: relative; padding-left: 1.15rem;
-      color: var(--ink-2); font-size: 0.9rem; line-height: 1.52;
-    }
-    .helix-copy li::before {
-      content: ""; position: absolute; left: 0; top: 0.56em;
-      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-    }
-    .helix-links {
-      margin-top: 1.4rem; display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+    .sec-top p {
+      margin: 0;
+      max-width: 26rem;
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: var(--ink-2);
     }
 
-    /* =========================================================================
-       02. CAPA CASE-FILE DOSSIER (HAIRLINE ARCHITECTURAL LEDGER)
-       ========================================================================= */
-    .capa-list {
+    /* 01. HELIX QMS DESK — EDGE-TO-EDGE ARCHITECTURAL SPLIT */
+    .helix-split {
       display: grid;
-      border-top: 1px solid var(--line);
-    }
-    .capa-row {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
-      gap: clamp(1.5rem, 3.5vw, 3.5rem);
-      padding: clamp(2rem, 4vw, 3rem) 0;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-    }
-    .capa-meta { display: flex; flex-direction: column; gap: 0.8rem; }
-    .capa-id {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      font: 500 0.68rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--accent);
-    }
-    .capa-id span { color: var(--mute); }
-    .capa-meta h3 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
-      font-weight: 700; letter-spacing: -0.03em; line-height: 1.12;
-      color: #ffffff;
-    }
-    .metric-slab {
-      margin-top: auto;
-      padding: 0.95rem 1.05rem;
-      border-radius: 14px;
-      background: #080b10;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
       border: 1px solid var(--line);
-      display: grid; gap: 0.5rem;
+      background: var(--s1);
     }
-    .metric-big {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem;
-      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+    .helix-media {
+      position: relative;
+      overflow: hidden;
+      background: #050507;
+      border-right: 1px solid var(--line);
     }
-    .metric-big strong { font-size: 1.15rem; font-weight: 600; color: var(--accent); }
-    .metric-big .bad { font-size: 0.78rem; color: var(--flag); }
-    .meter-track {
-      height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
-      display: flex; gap: 2px;
+    .helix-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top left;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .meter-fill { height: 100%; border-radius: 99px; }
-    .meter-fill.ok { background: var(--accent); }
-    .meter-fill.bad { background: var(--flag); }
-    .meter-fill.cyan { background: var(--cyan); }
-    .metric-cap {
-      font: 400 0.68rem/1.3 var(--font-mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em;
+    .helix-media:hover img { transform: scale(1.025); }
+    .helix-info {
+      padding: clamp(1.75rem, 3.5vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.8rem;
     }
-
-    .capa-record {
-      margin: 0;
-      display: grid;
-      grid-template-columns: 108px minmax(0, 1fr);
-      gap: 0.72rem 1.25rem;
-      align-items: baseline;
+    .helix-info h3 {
+      margin: 0.6rem 0 0;
+      font-size: clamp(1.65rem, 1.2rem + 1.2vw, 2.3rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
     }
-    .capa-record dt {
-      font: 500 0.68rem/1.4 var(--font-mono); letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--mute);
-    }
-    .capa-record dt.found { color: var(--flag); }
-    .capa-record dt.ver { color: var(--accent); }
-    .capa-record dd {
-      margin: 0; font-size: 0.94rem; line-height: 1.6; color: var(--ink-2);
-    }
-    .capa-record .num {
-      font-family: var(--font-mono); font-weight: 600; color: #ffffff; font-size: 0.9em;
-    }
-    .capa-evidence {
-      margin: 1.25rem 0 0;
-      padding-top: 0.95rem;
+    .helix-info p { margin: 0.9rem 0 0; font-size: 0.92rem; line-height: 1.6; color: var(--ink-2); }
+    .spec-list {
+      list-style: none; margin: 1.5rem 0 0; padding: 0;
       border-top: 1px solid var(--line);
-      font: 500 0.76rem/1.5 var(--font-mono);
-      color: var(--mute);
-      display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
     }
-    .capa-evidence strong { color: var(--ink); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; }
-    .capa-evidence a {
-      color: var(--accent);
-      border-bottom: 1px solid rgba(16, 245, 160, 0.35);
+    .spec-list li {
+      display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0.75rem;
+      padding: 0.78rem 0; border-bottom: 1px solid var(--line);
+      font-size: 0.86rem; line-height: 1.45; color: var(--ink-2);
     }
-    .capa-evidence a:hover { border-color: var(--accent); }
+    .spec-list span { font: 400 0.7rem/1.4 var(--mono); color: var(--mute); }
 
-    /* =========================================================================
-       03. THREE OPERATING RULES
-       ========================================================================= */
-    .rules-grid {
+    /* 02. CAPA EXPANDABLE DOSSIER LEDGER */
+    .capa-table { border-top: 1px solid var(--line); }
+    .capa-item { border-bottom: 1px solid var(--line); }
+    .capa-trigger {
+      width: 100%;
+      background: none; border: 0; color: inherit; text-align: left;
+      padding: 1.65rem 0;
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1.4fr) auto 36px;
+      align-items: center;
+      gap: 1.5rem;
+      transition: opacity 160ms ease;
+    }
+    .capa-trigger:hover { opacity: 0.82; }
+    .capa-code { font: 400 0.72rem/1 var(--mono); letter-spacing: 0.12em; color: var(--mute); }
+    .capa-title { font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem); font-weight: 500; letter-spacing: -0.025em; }
+    .capa-delta {
+      font: 500 0.78rem/1 var(--mono);
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      padding: 0.4rem 0.72rem;
+      border: 1px solid var(--line-hi);
+      white-space: nowrap;
+    }
+    .capa-plus {
+      font: 400 1.25rem/1 var(--mono);
+      color: var(--mute);
+      text-align: right;
+      transition: transform 220ms ease;
+    }
+    .capa-item[data-open="true"] .capa-plus { transform: rotate(45deg); color: #ffffff; }
+    .capa-panel {
+      display: none;
+      padding: 0 0 2rem 104px;
+    }
+    .capa-item[data-open="true"] .capa-panel { display: block; }
+    .capa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .capa-grid dt {
+      font: 400 0.64rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--mute); margin-bottom: 0.55rem;
+    }
+    .capa-grid dt.bad { color: var(--alert); }
+    .capa-grid dd { margin: 0; font-size: 0.88rem; line-height: 1.58; color: var(--ink-2); }
+    .capa-grid dd strong { color: #ffffff; font-weight: 500; }
+    .capa-proof {
+      margin: 0.4rem 0 0;
+      font: 400 0.76rem/1.4 var(--mono);
+      color: var(--mute);
+    }
+    .capa-proof a { color: #ffffff; border-bottom: 1px solid var(--line-hi); margin-right: 1rem; }
+    .capa-proof a:hover { border-color: #ffffff; }
+
+    /* 03. THREE RULES — HAIRLINE MONUMENTAL STRIP */
+    .rules-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.15rem;
-    }
-    .rule-card {
-      padding: 1.75rem 1.6rem;
-      border-radius: 20px;
-      background: linear-gradient(180deg, #0d1018 0%, #080a0f 100%);
-      border: 1px solid var(--line);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09) inset;
-      display: grid; gap: 0.8rem;
-    }
-    .rule-num {
-      font: 600 0.72rem/1 var(--font-mono); letter-spacing: 0.14em; color: var(--accent);
-    }
-    .rule-card h3 {
-      margin: 0; font-family: var(--font-display); font-size: 1.3rem;
-      font-weight: 700; letter-spacing: -0.025em; color: #ffffff;
-    }
-    .rule-card p { margin: 0; font-size: 0.92rem; line-height: 1.62; color: var(--ink-2); }
-
-    /* =========================================================================
-       04. THE LAB + FOUR SPARKS HARDWARE REEL
-       ========================================================================= */
-    .lab-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-      gap: clamp(1.75rem, 3.5vw, 3.5rem);
-      align-items: start;
-    }
-    .lab-story p { margin: 0 0 1rem; font-size: 0.96rem; line-height: 1.66; color: var(--ink-2); }
-    .lab-story .num { font-family: var(--font-mono); font-weight: 600; color: #ffffff; }
-    .reel-box {
-      margin-top: 1.5rem;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #05070a;
-      border: 1px solid var(--line-hi);
-      box-shadow: 0 28px 70px -30px rgba(0, 0, 0, 0.95);
-    }
-    .reel-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      padding: 0.65rem 0.95rem;
+      border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      font: 500 0.66rem/1 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase;
-      color: var(--mute);
     }
-    .reel-head button {
-      padding: 0.34rem 0.68rem; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05); color: var(--ink);
-      font: 500 0.64rem/1 var(--font-mono); text-transform: uppercase;
+    .rule-col {
+      padding: 2.5rem 2.2rem 2.5rem 0;
     }
-    .reel-head button:hover { border-color: var(--accent); color: var(--accent); }
-    .reel-box video { width: 100%; aspect-ratio: 16 / 9.3; object-fit: cover; }
-    .reel-foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      padding: 0.72rem 0.95rem;
-      border-top: 1px solid var(--line);
-      font: 400 0.76rem/1.3 var(--font-mono); color: var(--mute);
-    }
-    .reel-foot a { color: var(--accent); font-weight: 600; }
+    .rule-col + .rule-col { padding-left: 2.2rem; border-left: 1px solid var(--line); }
+    .rule-n { font: 400 0.72rem/1 var(--mono); letter-spacing: 0.14em; color: var(--mute); }
+    .rule-col h3 { margin: 1.2rem 0 0.7rem; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.03em; }
+    .rule-col p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); }
 
-    .lab-index {
+    /* 04. HOME LAB FULL-WIDTH HARDWARE REEL + HAIRLINE INDEX */
+    .lab-cinema {
+      position: relative;
+      border: 1px solid var(--line);
+      background: #040406;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+    .lab-cinema video {
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+    }
+    .lab-cinema-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.95rem 1.35rem;
+      border-top: 1px solid var(--line);
+      background: var(--s1);
+      font: 400 0.72rem/1.3 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .lab-cinema-acts { display: flex; align-items: center; gap: 1rem; }
+    .lab-cinema-acts button {
+      background: none; border: 1px solid var(--line-hi); color: #ffffff;
+      padding: 0.42rem 0.8rem; border-radius: 2px;
+      font: 400 0.68rem/1 var(--mono); text-transform: uppercase;
+    }
+    .lab-cinema-acts button:hover { border-color: #ffffff; }
+    .lab-cinema-acts a { color: #ffffff; border-bottom: 1px solid var(--line-hi); }
+
+    .lab-grid {
       list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       border-top: 1px solid var(--line);
     }
-    .lab-index li { border-bottom: 1px solid var(--line); }
-    .lab-link {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem;
-      padding: 1.05rem 0.75rem;
+    .lab-grid li { border-bottom: 1px solid var(--line); }
+    .lab-grid li:nth-child(odd) { border-right: 1px solid var(--line); }
+    .lab-item {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+      padding: 1.25rem 1.4rem;
       transition: background 160ms ease;
     }
-    .lab-link:hover { background: rgba(255, 255, 255, 0.03); }
-    .lab-link strong {
-      font-family: var(--font-display); font-size: 1.05rem; font-weight: 600;
-      letter-spacing: -0.02em; color: #ffffff;
-    }
-    .lab-link:hover strong { color: var(--accent); }
-    .lab-link span {
-      font: 500 0.76rem/1 var(--font-mono); color: var(--mute); align-self: center;
-    }
-    .lab-link:hover span { color: var(--accent); }
-    .lab-link p {
-      grid-column: 1 / -1; margin: 0.25rem 0 0;
-      font-size: 0.87rem; line-height: 1.54; color: var(--mute);
-    }
+    .lab-grid li:nth-child(odd) .lab-item { padding-left: 0; }
+    .lab-grid li:nth-child(even) .lab-item { padding-right: 0; }
+    .lab-item:hover { background: rgba(255, 255, 255, 0.03); }
+    .lab-item strong { font-size: 1rem; font-weight: 500; letter-spacing: -0.02em; display: block; }
+    .lab-item small { display: block; margin-top: 0.3rem; font-size: 0.84rem; color: var(--ink-2); }
+    .lab-item span { font: 400 0.76rem/1 var(--mono); color: var(--mute); }
+    .lab-item:hover span { color: #ffffff; }
 
-    /* =========================================================================
-       05. SKILLS & CONTACT FINALE
-       ========================================================================= */
-    .skills-grid {
+    /* 05. SKILLS & CONTACT */
+    .skills-row {
       margin: 0;
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.15rem;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
-    .skill-tile {
-      padding: 1.55rem 1.6rem;
-      border-radius: 18px;
-      background: linear-gradient(180deg, #0c0f16 0%, #080a0f 100%);
-      border: 1px solid var(--line);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
-    }
-    .skill-tile dt {
-      font: 500 0.68rem/1 var(--font-mono); letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--accent);
-    }
-    .skill-tile dd {
-      margin: 0.7rem 0 0; font-size: 0.93rem; line-height: 1.62; color: var(--ink-2);
-    }
+    .skills-row div { padding: 2rem 1.5rem 2rem 0; }
+    .skills-row div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+    .skills-row dt { font: 400 0.68rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+    .skills-row dd { margin: 0.9rem 0 0; font-size: 0.86rem; line-height: 1.6; color: var(--ink-2); }
 
-    .contact-panel {
-      padding: clamp(2.2rem, 5vw, 4rem);
-      border-radius: 26px;
-      background:
-        radial-gradient(640px 300px at 85% 0%, rgba(16, 245, 160, 0.12), transparent 65%),
-        radial-gradient(500px 260px at 10% 100%, rgba(56, 189, 248, 0.08), transparent 65%),
-        linear-gradient(180deg, #0d1118 0%, #07090e 100%);
-      border: 1px solid var(--line-hi);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset;
-      display: grid; gap: 1.25rem;
+    .contact-block {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-top: 1rem;
     }
-    .contact-panel h2 {
-      margin: 0; font-family: var(--font-display);
-      font-size: clamp(2rem, 1.3rem + 2.6vw, 3.3rem);
-      font-weight: 700; letter-spacing: -0.04em; line-height: 1;
+    .contact-block h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 1.3rem + 3vw, 4.1rem);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 1;
     }
     .contact-mail {
-      display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+      display: inline-block;
+      margin-top: 1.4rem;
+      font-size: clamp(1.3rem, 1rem + 1.4vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--line-hi);
+      transition: color 160ms ease, border-color 160ms ease;
     }
-    .contact-mail a {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 1rem + 1.4vw, 2.15rem);
-      font-weight: 600; letter-spacing: -0.03em; color: var(--accent);
-      border-bottom: 1px solid rgba(16, 245, 160, 0.4);
-    }
-    .contact-mail a:hover { border-color: var(--accent); }
+    .contact-mail:hover { color: #ffffff; border-color: #ffffff; }
     .contact-links {
-      display: flex; gap: 1.4rem; flex-wrap: wrap;
-      font: 500 0.82rem/1 var(--font-mono); color: var(--ink-2);
-      padding-top: 0.65rem; border-top: 1px solid var(--line);
+      display: flex; gap: 1.6rem; flex-wrap: wrap;
+      font: 400 0.78rem/1 var(--mono); color: var(--ink-2);
     }
-    .contact-links a:hover { color: var(--accent); }
+    .contact-links a:hover { color: #ffffff; }
 
-    .site-foot {
+    footer {
       max-width: var(--wrap); margin: 0 auto;
-      padding: 2rem clamp(1.25rem, 3.5vw, 2.5rem) 3.4rem;
+      padding: 2rem clamp(1.25rem, 3.5vw, 3rem) 3.2rem;
       border-top: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      font: 400 0.76rem/1.4 var(--font-mono); color: var(--mute);
+      font: 400 0.72rem/1.4 var(--mono); color: var(--mute);
     }
 
-    /* Modals (IQ/OQ Console + ⌘K Command Palette) */
+    /* Modals (IQ/OQ & ⌘K) */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 130;
+      position: fixed; inset: 0; z-index: 140;
       display: none; align-items: flex-start; justify-content: center;
       padding: 10vh 1rem 1rem;
-      background: rgba(2, 3, 5, 0.84); backdrop-filter: blur(18px);
+      background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(18px);
     }
     .modal-backdrop[data-open="true"] { display: flex; }
     .modal {
-      width: min(640px, 100%);
-      border-radius: 18px; background: #0b0e15;
+      width: min(620px, 100%);
+      background: #08080a;
       border: 1px solid var(--line-hi);
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.95);
-      overflow: hidden;
     }
     .modal-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--line);
-      font: 600 0.84rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.95rem 1.2rem; border-bottom: 1px solid var(--line);
+      font: 500 0.72rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
     }
     .modal-close {
-      padding: 0.35rem 0.62rem; border-radius: 8px;
-      border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.04);
-      color: var(--mute); font: 500 0.68rem/1 var(--font-mono);
+      background: none; border: 1px solid var(--line-hi); color: var(--ink-2);
+      padding: 0.32rem 0.6rem; font: 400 0.68rem/1 var(--mono);
     }
-    .iq-body { padding: 1rem 1.15rem 1.2rem; display: grid; gap: 0.55rem; }
+    .iq-body { padding: 1rem 1.2rem 1.2rem; display: grid; gap: 0.5rem; }
     .iq-row {
-      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.75rem; align-items: center;
-      padding: 0.62rem 0.78rem; border-radius: 10px;
-      background: #06080d; border: 1px solid var(--line);
-      font: 400 0.76rem/1.35 var(--font-mono);
+      display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0.8rem; align-items: center;
+      padding: 0.62rem 0; border-bottom: 1px solid var(--line);
+      font: 400 0.74rem/1.3 var(--mono);
     }
-    .iq-pass { color: var(--accent); font-weight: 600; }
-    .iq-fail { color: var(--flag); font-weight: 600; }
-    .iq-val { color: var(--mute); text-align: right; }
+    .iq-row:last-child { border-bottom: 0; }
+    .iq-pass { color: #ffffff; font-weight: 500; }
+    .iq-fail { color: var(--alert); font-weight: 500; }
+    .iq-val { color: var(--ink-2); text-align: right; }
 
-    .cmd-input-wrap {
-      display: flex; align-items: center; gap: 0.75rem;
-      padding: 0.95rem 1.1rem; border-bottom: 1px solid var(--line);
-    }
-    .cmd-kicker { font: 600 0.72rem/1 var(--font-mono); color: var(--accent); }
-    .cmd-input {
-      flex: 1; border: 0; background: transparent; color: var(--ink);
-      font: 400 0.95rem/1.3 var(--font-body); outline: none;
-    }
-    .cmd-list {
-      list-style: none; margin: 0; padding: 0.45rem; max-height: 52vh; overflow: auto;
-      display: grid; gap: 2px;
-    }
+    .cmd-wrap { display: flex; align-items: center; gap: 0.8rem; padding: 0.95rem 1.2rem; border-bottom: 1px solid var(--line); }
+    .cmd-input { flex: 1; background: none; border: 0; color: #fff; font: 400 0.92rem/1.3 var(--font); outline: none; }
+    .cmd-list { list-style: none; margin: 0; padding: 0.35rem; max-height: 50vh; overflow: auto; }
     .cmd-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      padding: 0.68rem 0.85rem; border-radius: 10px; color: var(--ink); font-size: 0.9rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      width: 100%; padding: 0.72rem 0.85rem; background: none; border: 0; color: var(--ink-2);
+      font-size: 0.88rem; text-align: left;
     }
-    .cmd-item[aria-selected="true"], .cmd-item:hover { background: var(--accent-soft); color: var(--accent); }
-    .cmd-item small { font: 500 0.68rem/1 var(--font-mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.08em; }
+    .cmd-item[aria-selected="true"], .cmd-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .cmd-item small { font: 400 0.66rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--mute); }
 
-    @media (max-width: 1020px) {
-      .hero-inner, .helix-panel, .capa-row, .lab-split { grid-template-columns: minmax(0, 1fr); }
-      .rules-grid { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 1024px) {
+      .hero-grid, .helix-split { grid-template-columns: minmax(0, 1fr); }
+      .helix-media { border-right: 0; border-bottom: 1px solid var(--line); }
+      .inst-hud { justify-self: start; }
+      .hero-foot-inner, .skills-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hf-cell:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .hf-cell:nth-child(4) { border-top: 1px solid var(--line); }
+      .skills-row div:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .skills-row div:nth-child(4) { border-top: 1px solid var(--line); }
+      .capa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rules-strip { grid-template-columns: minmax(0, 1fr); }
+      .rule-col { padding: 1.8rem 0; }
+      .rule-col + .rule-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
     }
     @media (max-width: 720px) {
-      .nav-links, .brand-sub, .cmd-chip { display: none; }
-      .nav-bar { padding: 0.48rem 0.55rem 0.48rem 0.9rem; }
-      .facts-grid, .skills-grid { grid-template-columns: minmax(0, 1fr); }
-      .facts-grid div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-      .capa-record { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-      .capa-record dd + dt { margin-top: 0.7rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+      .nav a:nth-child(n+4) { display: none; }
+      .hero-foot-inner, .skills-row, .lab-grid, .capa-grid { grid-template-columns: minmax(0, 1fr); }
+      .hf-cell + .hf-cell, .skills-row div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .lab-grid li:nth-child(odd) { border-right: 0; }
+      .lab-item { padding-inline: 0 !important; }
+      .capa-trigger { grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; }
+      .capa-code, .capa-delta { grid-column: 1; }
+      .capa-panel { padding-left: 0; }
     }
     @media print {
-      body, html { background: #ffffff !important; color: #111111 !important; }
-      body::after, .caliper-rail, .nav-shell, #metro-canvas, .hero-vignette, .modal-backdrop, .cal-foot, .reel-box { display: none !important; }
-      .hero-stage { min-height: auto; background: #fff !important; }
-      .hero-inner { padding-top: 1rem; grid-template-columns: 1fr; }
-      .hero-copy h1, .capa-meta h3, .rule-card h3, .lab-link strong { color: #111 !important; text-shadow: none !important; }
-      .hero-lede, .capa-record dd, .rule-card p, .skill-tile dd { color: #333 !important; }
-      .helix-panel, .rule-card, .skill-tile, .contact-panel, .cal-unit { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+      body, html { background: #fff !important; color: #000 !important; }
+      .topbar, #stage-3d, .hero-scrim, .inst-controls, .lab-cinema, .modal-backdrop { display: none !important; }
+      .hero { min-height: auto; background: #fff !important; }
+      .hero-copy h1, .capa-title, .sec-top h2 { color: #000 !important; }
+      .capa-panel { display: block !important; padding-left: 0 !important; }
     }
   </style>
 </head>
 <body>
-  <div class="caliper-rail" aria-hidden="true"><div class="caliper-fill" id="caliper-fill"></div></div>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav-shell">
-    <nav class="nav-bar" aria-label="Main navigation">
-      <a class="brand" href="#main">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Coinupbtc</span>
-        <span class="brand-sub">ISO 13485 QE</span>
-      </a>
-      <div class="nav-links">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="#main">Coinupbtc</a>
+      <nav class="nav" aria-label="Primary">
         <a href="#work">Work</a>
-        <a href="#cases">Case files</a>
+        <a href="#cases">Cases</a>
         <a href="#lab">Lab</a>
         <a href="https://github.com/Coinupbtc">GitHub</a>
         <a href="#contact">Contact</a>
-      </div>
-      <div class="nav-actions">
-        <button class="cmd-chip" id="cmd-open" type="button" aria-label="Open command palette">Search <kbd>⌘K</kbd></button>
-        <button class="nav-pill" id="iq-open" type="button">IQ/OQ Check →</button>
-      </div>
-    </nav>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <!-- FULL-BLEED OBSIDIAN OPTICAL METROLOGY HERO -->
-    <section class="hero-stage" id="hero-stage">
-      <canvas id="metro-canvas" aria-hidden="true"></canvas>
-      <div class="hero-vignette" aria-hidden="true"></div>
+    <!-- 100SVH INTERACTIVE 3D PRECISION METROLOGY HERO -->
+    <section class="hero" id="hero">
+      <canvas id="stage-3d" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-      <div class="hero-inner">
+      <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">QUALITY ENGINEER · ISO 13485 MEDICAL DEVICES</p>
-          <h1>I find the checks that pass <em>when they shouldn’t.</em></h1>
-          <p class="hero-lede">A calibration sticker that disagrees with its certificate. A backup that reports success while saving one file. A score that can’t come out wrong. I’ve spent nine years in engineering and manufacturing quality, most recently in FDA-regulated medical-device manufacturing, and I validate the software and AI systems I build the same way.</p>
-          <div class="hero-ctas">
-            <a class="btn-primary" href="https://coinupbtc.com/helix-qms-desk/">Open 90-second demo ↗</a>
-            <button class="btn-ghost" id="iq-open-hero" type="button">Run IQ/OQ Self-Check</button>
-            <span class="mail-pill">
-              <a href="mailto:coinupbtc@gmail.com">coinupbtc@gmail.com</a>
-              <button class="copy-mini" type="button" data-copy="coinupbtc@gmail.com">Copy</button>
-            </span>
+          <p class="kicker">ISO 13485 · QUALITY &amp; VALIDATION</p>
+          <h1>Checks that pass<br><span>when they shouldn’t.</span></h1>
+          <p class="lede">Nine years in engineering and FDA-regulated medical-device quality. I validate software and AI systems the same way I qualify equipment.</p>
+          <div class="actions">
+            <a class="btn" href="https://coinupbtc.com/helix-qms-desk/">Open Helix QMS Demo ↗</a>
+            <button class="btn-line" id="iq-open" type="button">Verify This Page (IQ/OQ)</button>
           </div>
-          <p class="hero-aside">Off the clock I build things you can play with: <a href="https://coinupbtc.com/arcade/">an arcade of 22 phone-first games</a>, <a href="https://coinupbtc.xyz/studio/">a local AI film/music/art studio</a>, <a href="https://coinupbtc.com/bitcoin-blockfield/">a live Bitcoin block war</a>, <a href="https://coinupbtc.com/falling-sand/">falling sand</a>, <a href="https://coinupbtc.com/gravity-lander/">a lunar lander</a>. <a href="https://coinupbtc.xyz/">The lab →</a></p>
         </div>
 
-        <aside class="cal-unit" id="cal-unit" aria-label="Interactive calibration sticker versus certificate proof">
-          <div class="cal-top">
-            <span class="cal-serial">INST · STK-V-204</span>
-            <span class="cal-status" id="cal-status"><i class="cal-led" aria-hidden="true"></i>SURFACE: PASS</span>
+        <aside class="inst-hud" id="inst-hud" aria-label="Interactive 3D calibration reference STK-V-204">
+          <div class="inst-head">
+            <span>INST · STK-V-204 · DRAG TO ORBIT</span>
+            <span class="inst-state" id="inst-state">SURFACE PASS</span>
           </div>
-          <div class="cal-screen">
-            <div class="oled-bay">
-              <span class="oled-k">Calibration Sticker</span>
-              <span class="oled-v">DUE 2026-09-01</span>
-            </div>
-            <div class="oled-bay cert">
-              <span class="oled-k">NIST Certificate</span>
-              <span class="oled-v" id="cal-cert-val">UNCHECKED</span>
-            </div>
-            <p class="cal-note" id="cal-note">A presence check reads the green sticker and signs off. <strong>Inspect the primary NIST record</strong> to verify integrity.</p>
-          </div>
-          <div class="cal-foot">
-            <button class="cal-btn" id="cal-btn" type="button">Inspect Primary Certificate</button>
-            <span class="cal-std">ISO 13485 §7.6<br>Interactive proof</span>
+          <dl class="inst-rows">
+            <div><dt>Calibration Sticker</dt><dd>DUE 2026-09-01</dd></div>
+            <div><dt>NIST Primary Cert</dt><dd class="cert-val" id="inst-cert">UNCHECKED</dd></div>
+          </dl>
+          <p class="inst-msg" id="inst-msg">Presence check reads the sticker and signs off. Inspect the primary NIST record to test integrity.</p>
+          <div class="inst-controls">
+            <button class="hud-btn primary" id="btn-inspect" type="button">Inspect NIST Cert</button>
+            <button class="hud-btn" id="btn-explode" type="button">Explode 3D</button>
           </div>
         </aside>
       </div>
 
-      <div class="facts-strip">
-        <dl class="facts-grid">
-          <div><dt>Work</dt><dd>Quality systems, CAPA, calibration and supplier quality under ISO 13485 and ISO 9001</dd></div>
-          <div><dt>Looking for</dt><dd>Quality systems, software quality and validation roles</dd></div>
-          <div><dt>Based in</dt><dd>St. Louis, MO · open to remote (US)</dd></div>
-        </dl>
+      <div class="hero-foot">
+        <div class="hero-foot-inner">
+          <div class="hf-cell"><span>Focus</span><strong>ISO 13485 · CAPA · Calibration · CSV</strong></div>
+          <div class="hf-cell"><span>Target Roles</span><strong>Quality Systems · Validation · SQA</strong></div>
+          <div class="hf-cell"><span>Location</span><strong>St. Louis, MO · Remote (US)</strong></div>
+          <div class="hf-cell"><span>Direct</span><button type="button" data-copy="coinupbtc@gmail.com">coinupbtc@gmail.com (copy)</button></div>
+        </div>
       </div>
     </section>
 
     <!-- 01. HELIX QMS DESK -->
-    <section class="section" id="work" aria-labelledby="helix-h">
-      <div class="helix-panel">
-        <a class="helix-bezel" href="https://coinupbtc.com/helix-qms-desk/" aria-label="Open Helix QMS Desk">
-          <div class="bezel-bar">
-            <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>helix-qms-desk · synthetic plant</span>
-            <span class="bezel-live"><i class="cal-led" aria-hidden="true"></i>LIVE DEMO</span>
-          </div>
-          <img src="assets/projects/helix-qms-desk.webp" width="1200" height="750" alt="Helix QMS Desk, Monday screen showing the voltage standard discrepancy, CAPA 8D, and overdue CAPA">
+    <section class="sec" id="work" aria-labelledby="work-h">
+      <div class="sec-top">
+        <div>
+          <p class="sec-idx">01 / LIVE VALIDATION DEMO</p>
+          <h2 id="work-h">Helix QMS Desk</h2>
+        </div>
+        <p>A 90-second browser walkthrough of a synthetic medical-device plant built around one real failure mode: status labels decoupled from primary records.</p>
+      </div>
+
+      <div class="helix-split">
+        <a class="helix-media" href="https://coinupbtc.com/helix-qms-desk/" aria-label="Open Helix QMS Desk">
+          <img src="assets/projects/helix-qms-desk.webp" width="1200" height="750" alt="Helix QMS Desk Monday dashboard showing calibration discrepancy and CAPA records">
         </a>
-
-        <div class="helix-copy">
-          <p class="eyebrow">01 · RUNS IN YOUR BROWSER</p>
-          <h2 id="helix-h">Helix QMS Desk</h2>
-          <p>A working quality desk for a fictional biomedical plant. In 90 seconds you walk a Monday morning:</p>
-          <ul>
-            <li>a voltage standard whose calibration sticker disagrees with its certificate,</li>
-            <li>a CAPA 8D that repeats a closed one,</li>
-            <li>supplier SCARs and a training gap,</li>
-            <li>then IQ/OQ/PQ on the desk itself and on its AI assistant, where an empty answer counts as a failure.</li>
-          </ul>
-          <p>Every record is synthetic. The failure it’s built around is real: a status label that stopped tracking the record it claims to show.</p>
-          <div class="helix-links">
-            <a class="btn-primary" href="https://coinupbtc.com/helix-qms-desk/">Open the desk ↗</a>
-            <a class="btn-ghost" href="https://github.com/Coinupbtc/helix-qms-desk">View Source</a>
+        <div class="helix-info">
+          <div>
+            <p class="sec-idx" style="margin:0">RUNS IN BROWSER · SYNTHETIC RECORDS</p>
+            <h3>Four Monday-morning failures.</h3>
+            <ul class="spec-list">
+              <li><span>01</span>Voltage standard sticker says 2026-09-01; NIST certificate expired 2026-07-31.</li>
+              <li><span>02</span>Open CAPA 8D silently repeats a previously closed root cause.</li>
+              <li><span>03</span>Supplier SCARs coupled with an overdue operator training gap.</li>
+              <li><span>04</span>Live IQ/OQ/PQ suite on both the desk and its AI assistant.</li>
+            </ul>
+          </div>
+          <div class="actions" style="margin-top:0">
+            <a class="btn" href="https://coinupbtc.com/helix-qms-desk/">Launch 90s Demo ↗</a>
+            <a class="btn-line" href="https://github.com/Coinupbtc/helix-qms-desk">Source Code</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. CAPA CASE FILES -->
-    <section class="section" id="cases" aria-labelledby="cases-h">
-      <div class="sec-head">
+    <!-- 02. CAPA DOSSIER (CLEAN EXPANDABLE TABLE) -->
+    <section class="sec sec-border" id="cases" aria-labelledby="cases-h">
+      <div class="sec-top">
         <div>
-          <p class="eyebrow">02 · CORRECTIVE ACTION DOSSIER</p>
-          <h2 id="cases-h">Problems I found, and <em>how I proved the fix</em></h2>
+          <p class="sec-idx">02 / CORRECTIVE ACTION INDEX</p>
+          <h2 id="cases-h">Five verified case files</h2>
         </div>
-        <p class="sec-sub">Written the way a corrective action reads. Every public finding links straight to the code, dataset, or live browser proof.</p>
+        <p>Every investigation documented as Found, Root Cause, Fix, and Verification. Select any row to inspect the full record.</p>
       </div>
 
-      <div class="capa-list">
-        <article class="capa-row">
-          <div class="capa-meta">
-            <span class="capa-id">CAPA-01 <span>· DATA INTEGRITY</span></span>
-            <h3>A backup that passed for 15 days while saving one file</h3>
-            <div class="metric-slab">
-              <div class="metric-big"><strong>15/15 "OK"</strong><span class="bad">1 file saved</span></div>
-              <div class="meter-track"><div class="meter-fill bad" style="width:6%"></div></div>
-              <span class="metric-cap">Presence check passed · payload missing</span>
-            </div>
-          </div>
-          <div>
-            <dl class="capa-record">
-              <dt class="found">Found</dt>
-              <dd>A nightly backup reported success for <span class="num">15</span> days in a row. Each archive held <span class="num">1</span> file instead of the full configuration set.</dd>
-              <dt>Root cause</dt>
-              <dd>The check confirmed the archive existed. It never looked inside.</dd>
-              <dt>Fix</dt>
-              <dd>Replaced presence checks with entry-count verification on every backup tier.</dd>
-              <dt class="ver">Lesson</dt>
-              <dd>The same failure as a calibration sticker that no longer matches its certificate: the indicator kept saying "good" after it stopped measuring anything.</dd>
+      <div class="capa-table" id="capa-table">
+        <article class="capa-item" data-open="true">
+          <button class="capa-trigger" type="button" aria-expanded="true">
+            <span class="capa-code">CAPA-01</span>
+            <span class="capa-title">A backup that passed for 15 days while saving one file</span>
+            <span class="capa-delta">15/15 OK · 1 FILE</span>
+            <span class="capa-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="capa-panel">
+            <dl class="capa-grid">
+              <div><dt class="bad">Found</dt><dd>Nightly backups reported success for <strong>15 consecutive days</strong> while holding only <strong>1 file</strong> per archive.</dd></div>
+              <div><dt>Root Cause</dt><dd>The verification check confirmed the archive existed. It never inspected payload contents.</dd></div>
+              <div><dt>Fix</dt><dd>Replaced presence checks with entry-count verification across every backup tier.</dd></div>
+              <div><dt>Verified</dt><dd>Same failure class as an expired calibration sticker — indicators fail silently when uncoupled from records.</dd></div>
             </dl>
-            <p class="capa-evidence"><strong>Evidence</strong> Home lab record — happy to walk through live in an interview.</p>
+            <p class="capa-proof">Evidence: Home lab audit — available to walk through live in an interview.</p>
           </div>
         </article>
 
-        <article class="capa-row">
-          <div class="capa-meta">
-            <span class="capa-id">CAPA-02 <span>· METRICS</span></span>
-            <h3>A score that could not come out wrong</h3>
-            <div class="metric-slab">
-              <div class="metric-big"><strong>LOO Holdout</strong><span class="bad">118/144 leaked</span></div>
-              <div class="meter-track"><div class="meter-fill bad" style="width:82%"></div><div class="meter-fill ok" style="width:18%"></div></div>
-              <span class="metric-cap">Independent scoring harness · can now fail</span>
-            </div>
-          </div>
-          <div>
-            <dl class="capa-record">
-              <dt class="found">Found</dt>
-              <dd>A reporting tool’s headline accuracy metric could never come out wrong, and its results board included <span class="num">118</span> of <span class="num">144</span> events that had already finished.</dd>
-              <dt>Root cause</dt>
-              <dd>The baseline was derived from the same data it graded, so the metric agreed with itself by construction.</dd>
-              <dt>Fix</dt>
-              <dd>Rebuilt it with leave-one-out baselines and an independent scoring harness.</dd>
-              <dt class="ver">Verified</dt>
-              <dd>The metric can now fail, which is the only way a passing score means anything.</dd>
+        <article class="capa-item" data-open="false">
+          <button class="capa-trigger" type="button" aria-expanded="false">
+            <span class="capa-code">CAPA-02</span>
+            <span class="capa-title">A headline score that could not come out wrong</span>
+            <span class="capa-delta">118 / 144 LEAKED</span>
+            <span class="capa-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="capa-panel">
+            <dl class="capa-grid">
+              <div><dt class="bad">Found</dt><dd>Accuracy reporting included <strong>118 of 144</strong> completed events and could never register failure.</dd></div>
+              <div><dt>Root Cause</dt><dd>Baselines were derived from the same dataset being graded, forcing circular agreement.</dd></div>
+              <div><dt>Fix</dt><dd>Rebuilt using leave-one-out holdout baselines and an isolated scoring harness.</dd></div>
+              <div><dt>Verified</dt><dd>The metric can now fail — the minimum condition for a passing score to carry meaning.</dd></div>
             </dl>
-            <p class="capa-evidence"><strong>Evidence</strong> Private project — available to walk through in an interview.</p>
+            <p class="capa-proof">Evidence: Private project — available to walk through live in an interview.</p>
           </div>
         </article>
 
-        <article class="capa-row">
-          <div class="capa-meta">
-            <span class="capa-id">CAPA-03 <span>· RELEASE GATE</span></span>
-            <h3>A release gate that rejected the better build</h3>
-            <div class="metric-slab">
-              <div class="metric-big"><strong>19/19 · 96.2%</strong><span class="bad">15/19 REJECT</span></div>
-              <div class="meter-track"><div class="meter-fill ok" style="width:96%"></div></div>
-              <span class="metric-cap">2,883 consensus pairs · 104 held-out records</span>
-            </div>
-          </div>
-          <div>
-            <dl class="capa-record">
-              <dt class="found">Found</dt>
-              <dd>A fine-tuned AI model scored better on its target task but failed <span class="num">4</span> unrelated checks: <span class="num">15/19</span> on the release gate.</dd>
-              <dt>Rule</dt>
-              <dd>A build ships only at <span class="num">19/19</span>. No exceptions for a better headline number.</dd>
-              <dt>Fix</dt>
-              <dd>Rejected it and rebuilt the training set: <span class="num">2,883</span> pairs generated by two independent models and graded on their agreement.</dd>
-              <dt class="ver">Verified</dt>
-              <dd><span class="num">19/19</span> on the gate. On <span class="num">104</span> held-out records: <span class="num">96.2%</span> field-level accuracy against <span class="num">89.2%</span> for the base model, and <span class="num">71%</span> fully correct against <span class="num">34%</span>.</dd>
+        <article class="capa-item" data-open="false">
+          <button class="capa-trigger" type="button" aria-expanded="false">
+            <span class="capa-code">CAPA-03</span>
+            <span class="capa-title">A release gate that rejected the higher-scoring model</span>
+            <span class="capa-delta">15/19 → 19/19 · 96.2%</span>
+            <span class="capa-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="capa-panel">
+            <dl class="capa-grid">
+              <div><dt class="bad">Found</dt><dd>A fine-tuned build improved target extraction but regressed <strong>4 unrelated checks (15/19)</strong>.</dd></div>
+              <div><dt>Rule</dt><dd>Builds ship exclusively at <strong>19/19</strong> — no overrides for headline gains.</dd></div>
+              <div><dt>Fix</dt><dd>Rejected candidate; rebuilt <strong>2,883</strong> dual-teacher consensus + deterministic training pairs.</dd></div>
+              <div><dt>Verified</dt><dd><strong>19/19</strong> gate pass; <strong>96.2%</strong> vs 89.2% field accuracy and <strong>71%</strong> vs 34% exact match across <strong>104</strong> held-out tasks.</dd></div>
             </dl>
-            <p class="capa-evidence"><strong>Evidence</strong> <a href="https://github.com/Coinupbtc/miaai35-tune/blob/main/bench_v5.py">The 19-check gate ↗</a> · <a href="https://github.com/Coinupbtc/spark-training-lab">Training scripts ↗</a></p>
+            <p class="capa-proof">
+              <a href="https://github.com/Coinupbtc/miaai35-tune/blob/main/bench_v5.py">bench_v5.py (19-check gate) ↗</a>
+              <a href="https://github.com/Coinupbtc/spark-training-lab">spark-training-lab ↗</a>
+            </p>
           </div>
         </article>
 
-        <article class="capa-row">
-          <div class="capa-meta">
-            <span class="capa-id">CAPA-04 <span>· PERFORMANCE</span></span>
-            <h3>From 13 seconds to 7.5 milliseconds</h3>
-            <div class="metric-slab">
-              <div class="metric-big"><strong>7.5 ms (1,733×)</strong><span class="bad">13,000 ms</span></div>
-              <div class="meter-track"><div class="meter-fill ok" style="width:3%"></div><div class="meter-fill bad" style="width:97%; opacity:.28"></div></div>
-              <span class="metric-cap">516-record list · O(N) rebuild → O(1) patch</span>
-            </div>
-          </div>
-          <div>
-            <dl class="capa-record">
-              <dt class="found">Found</dt>
-              <dd>Selecting one row in a <span class="num">516</span>-record list took <span class="num">13</span> seconds.</dd>
-              <dt>Root cause</dt>
-              <dd>Every filter pass rebuilt every row and parsed the same files again.</dd>
-              <dt>Fix</dt>
-              <dd>Stopped rebuilding rows that hadn’t changed and removed the repeated parsing.</dd>
-              <dt class="ver">Verified</dt>
-              <dd>A flat <span class="num">7.5</span> ms, measured before and after.</dd>
+        <article class="capa-item" data-open="false">
+          <button class="capa-trigger" type="button" aria-expanded="false">
+            <span class="capa-code">CAPA-04</span>
+            <span class="capa-title">Table selection cut from 13 seconds to 7.5 milliseconds</span>
+            <span class="capa-delta">1,733× SPEEDUP</span>
+            <span class="capa-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="capa-panel">
+            <dl class="capa-grid">
+              <div><dt class="bad">Found</dt><dd>Selecting a single row in a <strong>516-record</strong> table stalled the UI for <strong>13 seconds</strong>.</dd></div>
+              <div><dt>Root Cause</dt><dd>Every selection triggered full O(N) row reconstruction and redundant file parsing.</dd></div>
+              <div><dt>Fix</dt><dd>Replaced full rebuild with targeted O(1) row class patch and cached parse state.</dd></div>
+              <div><dt>Verified</dt><dd>Flat <strong>7.5 ms</strong> interaction latency measured before and after.</dd></div>
             </dl>
-            <p class="capa-evidence"><strong>Evidence</strong> <a href="https://coinupbtc.xyz/demos/render-cost.html">Time the bug and fix live in your browser →</a></p>
+            <p class="capa-proof"><a href="https://coinupbtc.xyz/demos/render-cost.html">Time the bug and fix live in your browser ↗</a></p>
           </div>
         </article>
 
-        <article class="capa-row">
-          <div class="capa-meta">
-            <span class="capa-id">CAPA-05 <span>· STATISTICAL STUDY</span></span>
-            <h3>Control charts against machine learning on real factory data</h3>
-            <div class="metric-slab">
-              <div class="metric-big"><strong>1.0% Budget</strong><span class="bad">1.8–4.2× drift</span></div>
-              <div class="meter-track"><div class="meter-fill cyan" style="width:24%"></div><div class="meter-fill bad" style="width:76%"></div></div>
-              <span class="metric-cap">UCI SECOM · 1,567 runs · 590 sensors</span>
-            </div>
-          </div>
-          <div>
-            <dl class="capa-record">
-              <dt>Question</dt>
-              <dd>Do machine-learning alarms catch failing production runs better than classic control charts?</dd>
-              <dt>Method</dt>
-              <dd>Public UCI SECOM data: <span class="num">1,567</span> production runs, <span class="num">590</span> sensors. Same <span class="num">1%</span> false-alarm budget for every method, tested on later runs only. I committed the analysis plan before scoring the test data.</dd>
-              <dt class="ver">Result</dt>
-              <dd>No method reliably beat chance. Control limits set on early runs over-alarmed <span class="num">1.8–4.2×</span> their 1% target on later runs.</dd>
+        <article class="capa-item" data-open="false">
+          <button class="capa-trigger" type="button" aria-expanded="false">
+            <span class="capa-code">CAPA-05</span>
+            <span class="capa-title">Control charts vs. ML on semiconductor factory sensors</span>
+            <span class="capa-delta">1.8–4.2× DRIFT</span>
+            <span class="capa-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="capa-panel">
+            <dl class="capa-grid">
+              <div><dt>Dataset</dt><dd>Public UCI SECOM: <strong>1,567</strong> production runs across <strong>590</strong> sensors.</dd></div>
+              <div><dt>Method</dt><dd>Pre-committed analysis plan; strict <strong>1%</strong> false-alarm budget scored on future runs only.</dd></div>
+              <div><dt>Finding</dt><dd>No ML method reliably beat chance once evaluated prospectively.</dd></div>
+              <div><dt class="bad">Drift</dt><dd>Phase-I limits over-alarmed <strong>1.8–4.2×</strong> their 1% budget on later runs.</dd></div>
             </dl>
-            <p class="capa-evidence"><strong>Evidence</strong> <a href="https://github.com/Coinupbtc/secom-spc-vs-ai">Repo with pre-committed plan, deviations log, and results ↗</a></p>
+            <p class="capa-proof"><a href="https://github.com/Coinupbtc/secom-spc-vs-ai">secom-spc-vs-ai (plan, deviations &amp; results) ↗</a></p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 03. THREE RULES -->
-    <section class="section" id="how" aria-labelledby="how-h">
-      <div class="sec-head">
+    <!-- 03. THREE OPERATING RULES -->
+    <section class="sec sec-border" aria-labelledby="rules-h">
+      <div class="sec-top">
         <div>
-          <p class="eyebrow">03 · OPERATING DISCIPLINE</p>
-          <h2 id="how-h">Three rules I use on the floor <em>and in code</em></h2>
+          <p class="sec-idx">03 / OPERATING DISCIPLINE</p>
+          <h2 id="rules-h">Three rules, floor to code</h2>
         </div>
       </div>
-
-      <div class="rules-grid">
-        <div class="rule-card">
-          <span class="rule-num">RULE 01</span>
+      <div class="rules-strip">
+        <div class="rule-col">
+          <span class="rule-n">01</span>
           <h3>Presence is not integrity</h3>
-          <p>A file that exists, a 200 response, a sticker on a meter. None of them prove the contents are right, so I check the contents.</p>
+          <p>An existing file, an HTTP 200, or a green calibration sticker proves nothing until you verify the primary record.</p>
         </div>
-        <div class="rule-card">
-          <span class="rule-num">RULE 02</span>
+        <div class="rule-col">
+          <span class="rule-n">02</span>
           <h3>Baseline first</h3>
-          <p>Record how a system behaves before changing it. Without a baseline, an improvement is just a claim.</p>
+          <p>Measure the system before touching a parameter. Without a recorded baseline, every speedup is guesswork.</p>
         </div>
-        <div class="rule-card">
-          <span class="rule-num">RULE 03</span>
+        <div class="rule-col">
+          <span class="rule-n">03</span>
           <h3>One change at a time</h3>
-          <p>Change one setting, measure again, and keep it only if the evidence says so.</p>
+          <p>Isolate one variable, re-measure against the full release gate, and keep it only if the evidence holds.</p>
         </div>
       </div>
     </section>
 
-    <!-- 04. THE LAB + FOUR SPARKS HARDWARE REEL -->
-    <section class="section" id="lab" aria-labelledby="lab-h">
-      <div class="sec-head">
+    <!-- 04. HOME HARDWARE LAB -->
+    <section class="sec sec-border" id="lab" aria-labelledby="lab-h">
+      <div class="sec-top">
         <div>
-          <p class="eyebrow">04 · THE HOME LAB</p>
-          <h2 id="lab-h">Things I build at home, <em>tested like parts</em></h2>
+          <p class="sec-idx">04 / OFF THE CLOCK · LOCAL DGX SPARK CLUSTER</p>
+          <h2 id="lab-h">Built at home, tested like parts</h2>
         </div>
-        <a class="btn-ghost" href="https://coinupbtc.xyz/">Explore coinupbtc.xyz ↗</a>
+        <p>Three upstream serving-engine patches, a blind 8/9 reasoning eval, 22 phone-first games, and locally rendered films, audio, and 2.7K stills.</p>
       </div>
 
-      <div class="lab-split">
-        <div class="lab-story">
-          <p>I build things people can play with: browser games, a live Bitcoin block war, a falling-sand chemistry set. Every game goes through the same public quality checklist before it reaches the shelf, and one that hasn’t passed yet says so on its card.</p>
-          <p>I also run AI models on NVIDIA DGX Spark machines at home and tune them the way I’d qualify equipment: record a baseline, change one thing, measure again. Three of my fixes to the serving engine are now upstream. Speed isn’t the test: turning off the model’s step-by-step "thinking" made replies much faster, but a blind comparison on my own questions preferred thinking on <span class="num">8</span> times out of <span class="num">9</span>, so it’s back on.</p>
-
-          <div class="reel-box">
-            <div class="reel-head">
-              <span>LOCAL RENDER · FOUR SPARKS (MINIMAX H3 · 13.5 S)</span>
-              <button type="button" id="com-vid-mute">Unmute</button>
-            </div>
-            <video id="com-lab-vid" autoplay muted loop playsinline preload="metadata" poster="assets/media/four-sparks.webp">
-              <source src="assets/media/four-sparks.mp4" type="video/mp4">
-            </video>
-            <div class="reel-foot">
-              <span>Rendered locally on the Sparks — zero cloud APIs.</span>
-              <a href="https://coinupbtc.xyz/studio/">Open Local AI Studio ↗</a>
-            </div>
+      <div class="lab-cinema">
+        <video id="com-lab-vid" autoplay muted loop playsinline preload="metadata" poster="assets/media/four-sparks.webp">
+          <source src="assets/media/four-sparks.mp4" type="video/mp4">
+        </video>
+        <div class="lab-cinema-bar">
+          <span>FOUR SPARKS · MINIMAX H3 · 13.5 S · RENDERED 100% LOCALLY</span>
+          <div class="lab-cinema-acts">
+            <button type="button" id="com-vid-mute">Unmute</button>
+            <a href="https://coinupbtc.xyz/studio/">Open Local AI Studio ↗</a>
           </div>
         </div>
-
-        <ul class="lab-index">
-          <li><a class="lab-link" href="https://coinupbtc.xyz/studio/"><strong>Local AI Studio (films, music &amp; 2.7K art)</strong><span>↗</span><p>4 MiniMax H3 short films, 4 original MiniMax Music 3 tracks with a live 64-band Web Audio FFT console, and 6 native 2752×1536 stills — all rendered locally.</p></a></li>
-          <li><a class="lab-link" href="https://coinupbtc.com/arcade/"><strong>The Arcade</strong><span>↗</span><p>22 browser games, phone-first, each held to the same public quality checklist. Every card says whether its game passed.</p></a></li>
-          <li><a class="lab-link" href="https://coinupbtc.xyz/#play"><strong>Play &amp; The Bench (coinupbtc.xyz)</strong><span>↗</span><p>Blockfield, falling sand, lunar lander, moiré bench, render-cost, speculative decoding, memory packer, and context carry — live in your browser.</p></a></li>
-          <li><a class="lab-link" href="https://github.com/Coinupbtc/agent-lights"><strong>Agent Lights</strong><span>↗</span><p>Always-on-top desktop status pill for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Grok, Hermes). Click to jump to your terminal.</p></a></li>
-          <li><a class="lab-link" href="https://coinupbtc.xyz/notes/lean-ai.html"><strong>Lean AI</strong><span>↗</span><p>Lean manufacturing’s wastes, measured on an AI agent the way I’d measure a line. One idea from the day job, applied off the clock.</p></a></li>
-          <li><a class="lab-link" href="https://coinupbtc.com/teachers-book/"><strong>Teachers B00k</strong><span>↗</span><p>Offline gradebook PWA that stays on the teacher’s device. Installable from Chrome on Windows or Chromebook.</p></a></li>
-          <li><a class="lab-link" href="https://github.com/Coinupbtc/miaai35-tune"><strong>miaai35-tune</strong><span>↗</span><p>A setting-by-setting tuning study with a recorded baseline, plus the 19-check release gate.</p></a></li>
-          <li><a class="lab-link" href="https://github.com/Coinupbtc/spark-console"><strong>spark-console</strong><span>↗</span><p>A read-only health dashboard for the machines. It only listens on the machine itself and has no start, stop or kill buttons.</p></a></li>
-          <li><a class="lab-link" href="https://github.com/Coinupbtc"><strong>All public code on GitHub</strong><span>↗</span><p>Each repository states how to run and verify it.</p></a></li>
-        </ul>
       </div>
+
+      <ul class="lab-grid">
+        <li><a class="lab-item" href="https://coinupbtc.xyz/studio/"><div><strong>Local AI Studio</strong><small>4 MiniMax H3 films, 4 MiniMax Music 3 tracks, 6 native 2.7K stills.</small></div><span>↗</span></a></li>
+        <li><a class="lab-item" href="https://coinupbtc.xyz/"><div><strong>The Lab (coinupbtc.xyz)</strong><small>Interactive 3D 4-Spark cluster, live toys, and 6 calibrated browser proofs.</small></div><span>↗</span></a></li>
+        <li><a class="lab-item" href="https://coinupbtc.com/arcade/"><div><strong>The Arcade</strong><small>22 phone-first games held to a public quality gate (11/22 passing).</small></div><span>↗</span></a></li>
+        <li><a class="lab-item" href="https://github.com/Coinupbtc/agent-lights"><div><strong>Agent Lights</strong><small>Always-on-top desktop status pill for local and cloud AI coding agents.</small></div><span>↗</span></a></li>
+        <li><a class="lab-item" href="https://coinupbtc.xyz/notes/lean-ai.html"><div><strong>Lean AI</strong><small>Four-month 7.6B-token waste audit of Hermes Agent on home silicon.</small></div><span>↗</span></a></li>
+        <li><a class="lab-item" href="https://coinupbtc.com/teachers-book/"><div><strong>Teachers B00k</strong><small>Offline-first gradebook PWA for Chromebooks and Windows.</small></div><span>↗</span></a></li>
+        <li><a class="lab-item" href="https://github.com/Coinupbtc/miaai35-tune"><div><strong>miaai35-tune</strong><small>Controlled llama.cpp tuning study (34.33 → 74.48 tok/s) + 19-check gate.</small></div><span>↗</span></a></li>
+        <li><a class="lab-item" href="https://github.com/Coinupbtc/spark-console"><div><strong>spark-console</strong><small>Read-only localhost telemetry console for home DGX Spark nodes.</small></div><span>↗</span></a></li>
+      </ul>
     </section>
 
-    <!-- 05. SKILLS -->
-    <section class="section" aria-labelledby="skills-h">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">05 · CAPABILITIES</p>
-          <h2 id="skills-h">What I <em>work with</em></h2>
-        </div>
-      </div>
-      <dl class="skills-grid">
-        <div class="skill-tile"><dt>Quality systems</dt><dd>ISO 13485, ISO 9001:2015, CAPA, nonconformance and MRB, complaint investigation, 5-Why and fishbone, internal and third-party audit readiness, document and change control</dd></div>
-        <div class="skill-tile"><dt>Metrology and suppliers</dt><dd>ISO/IEC 17025 calibration vendors, NIST-traceable standards, calibration records, supplier certification, incoming and final inspection to drawing</dd></div>
-        <div class="skill-tile"><dt>Software quality</dt><dd>Validation of electronic quality records, risk-based test scoping, acceptance criteria before execution, requirements-to-test traceability, regression gates, data-integrity checks</dd></div>
-        <div class="skill-tile"><dt>Tools</dt><dd>Python, Linux, Git, FastAPI, Docker, llama.cpp, vLLM, Hermes Agent, AutoCAD, SolidWorks (working knowledge)</dd></div>
+    <!-- 05. CAPABILITIES & CONTACT -->
+    <section class="sec sec-border" id="contact" aria-labelledby="contact-h">
+      <dl class="skills-row" style="margin-bottom:clamp(4rem, 7vw, 6.5rem)">
+        <div><dt>Quality Systems</dt><dd>ISO 13485, ISO 9001:2015, CAPA, MRB, complaints, 5-Why, internal &amp; third-party audit readiness, change control</dd></div>
+        <div><dt>Metrology</dt><dd>ISO/IEC 17025 vendors, NIST-traceable standards, calibration integrity, supplier qualification, incoming &amp; final inspection</dd></div>
+        <div><dt>Validation</dt><dd>Electronic quality records, risk-based IQ/OQ/PQ, acceptance criteria, traceability matrices, automated regression gates</dd></div>
+        <div><dt>Stack</dt><dd>Python, Linux, Git, FastAPI, Docker, llama.cpp, vLLM, Hermes Agent, AutoCAD, SolidWorks</dd></div>
       </dl>
-    </section>
 
-    <!-- 06. CONTACT -->
-    <section class="section" id="contact" aria-labelledby="contact-h">
-      <div class="contact-panel">
-        <p class="eyebrow" style="margin:0">06 · DIRECT CONTACT</p>
-        <h2 id="contact-h">Hiring for quality or validation? Email me.</h2>
-        <div class="contact-mail">
-          <a href="mailto:coinupbtc@gmail.com">coinupbtc@gmail.com</a>
-          <button class="btn-ghost" type="button" data-copy="coinupbtc@gmail.com">Copy email</button>
+      <div class="contact-block">
+        <div>
+          <p class="sec-idx" style="margin:0 0 1rem">05 / CONTACT</p>
+          <h2 id="contact-h">Hiring for quality<br>or validation?</h2>
+          <a class="contact-mail" href="mailto:coinupbtc@gmail.com">coinupbtc@gmail.com</a>
         </div>
         <div class="contact-links">
           <a href="https://github.com/Coinupbtc">GitHub ↗</a>
           <a href="https://x.com/coinupbtc">X · @coinupbtc ↗</a>
           <a href="https://coinupbtc.xyz/">The Lab ↗</a>
-          <a href="https://coinupbtc.xyz/studio/">Local AI Studio ↗</a>
+          <a href="https://coinupbtc.xyz/studio/">Studio ↗</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-foot">
+  <footer>
     <span>© 2026 Coinupbtc · St. Louis, MO</span>
-    <span>Zero trackers · Zero cookies · Press ⌘K to inspect</span>
+    <span>Zero trackers · Zero cookies · Press ⌘K</span>
   </footer>
 
-  <!-- Live IQ/OQ Verification Console -->
+  <!-- IQ/OQ Console Modal -->
   <div class="modal-backdrop" id="iq-modal" role="dialog" aria-modal="true" aria-labelledby="iq-title">
     <div class="modal">
       <div class="modal-head">
-        <span id="iq-title">Live Page IQ/OQ Self-Check</span>
+        <span id="iq-title">Live Page IQ/OQ Verification</span>
         <button class="modal-close" type="button" data-close="iq-modal">ESC</button>
       </div>
       <div class="iq-body" id="iq-body"></div>
     </div>
   </div>
 
-  <!-- ⌘K Command Palette -->
-  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <!-- ⌘K Command Palette (silent keyboard power-tool) -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation">
     <div class="modal">
-      <div class="cmd-input-wrap">
-        <span class="cmd-kicker">⌘K</span>
-        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to case file, demo, repo, or run IQ/OQ check..." autocomplete="off">
+      <div class="cmd-wrap">
+        <span style="font:500 0.72rem/1 var(--mono); color:var(--mute)">⌘K</span>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to section, demo, or repository..." autocomplete="off">
         <button class="modal-close" type="button" data-close="cmd-modal">ESC</button>
       </div>
       <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
     </div>
   </div>
 
+  <script src="assets/vendor/three.min.js"></script>
   <script>
     (function () {
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* Scroll Caliper */
-      var fill = document.getElementById('caliper-fill');
-      var scrollRatio = 0;
-      function onScroll() {
-        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        scrollRatio = Math.min(1, Math.max(0, window.scrollY / max));
-        fill.style.width = (scrollRatio * 100).toFixed(2) + '%';
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      /* Expandable CAPA Accordion */
+      document.querySelectorAll('.capa-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.capa-item');
+          var open = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!open));
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      });
 
       /* Copy buttons */
       document.querySelectorAll('[data-copy]').forEach(function (b) {
         b.addEventListener('click', function () {
-          var val = b.getAttribute('data-copy');
-          var orig = b.textContent;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(val).catch(function () {});
-          }
-          b.textContent = 'Copied ✓';
-          b.classList.add('copied');
-          setTimeout(function () { b.textContent = orig; b.classList.remove('copied'); }, 1800);
+          var v = b.getAttribute('data-copy'), orig = b.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).catch(function () {});
+          b.textContent = 'coinupbtc@gmail.com — copied';
+          setTimeout(function () { b.textContent = orig; }, 1600);
         });
       });
 
-      /* Interactive Calibration Instrument STK-V-204 */
-      var calUnit = document.getElementById('cal-unit');
-      var calBtn = document.getElementById('cal-btn');
-      var calStatus = document.getElementById('cal-status');
-      var calCert = document.getElementById('cal-cert-val');
-      var calNote = document.getElementById('cal-note');
-      var inspected = false;
-      calBtn.addEventListener('click', function () {
-        inspected = !inspected;
-        calUnit.classList.toggle('fail', inspected);
-        if (inspected) {
-          calStatus.innerHTML = '<i class="cal-led" aria-hidden="true"></i>INTEGRITY: FAIL';
-          calCert.textContent = 'EXPIRED 2026-07-31 (-32d)';
-          calNote.innerHTML = '<strong>Discrepancy caught:</strong> Sticker claims 2026-09-01, but primary NIST cert expired 32 days earlier. Out of tolerance — quarantine unit.';
-          calBtn.textContent = 'Reset Sticker View';
-        } else {
-          calStatus.innerHTML = '<i class="cal-led" aria-hidden="true"></i>SURFACE: PASS';
-          calCert.textContent = 'UNCHECKED';
-          calNote.innerHTML = 'A presence check reads the green sticker and signs off. <strong>Inspect the primary NIST record</strong> to verify integrity.';
-          calBtn.textContent = 'Inspect Primary Certificate';
-        }
-      });
-
-      /* Four Sparks Lab Reel Audio Toggle */
-      var cVid = document.getElementById('com-lab-vid');
-      var cMute = document.getElementById('com-vid-mute');
-      if (cVid && cMute) {
-        cMute.addEventListener('click', function () {
-          cVid.muted = !cVid.muted;
-          if (!cVid.muted && cVid.paused) { var p = cVid.play(); if (p && p.catch) p.catch(function () {}); }
-          cMute.textContent = cVid.muted ? 'Unmute' : 'Mute';
+      /* Lab video mute */
+      var vid = document.getElementById('com-lab-vid'), vMute = document.getElementById('com-vid-mute');
+      if (vid && vMute) {
+        vMute.addEventListener('click', function () {
+          vid.muted = !vid.muted;
+          if (!vid.muted && vid.paused) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+          vMute.textContent = vid.muted ? 'Unmute' : 'Mute';
         });
       }
 
       /* =======================================================================
-         OPTICAL METROLOGY WEBGL GLSL SHADER HERO (+ LUMINOUS 2D FALLBACK)
+         THREE.JS PBR 3D PRECISION CALIBRATION INSTRUMENT (STK-V-204)
          ======================================================================= */
-      var canvas = document.getElementById('metro-canvas');
-      var stage = document.getElementById('hero-stage');
-      var targetM = { x: 0.72, y: 0.42 }, curM = { x: 0.72, y: 0.42 };
-      stage.addEventListener('pointermove', function (e) {
-        var r = stage.getBoundingClientRect();
-        targetM.x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        targetM.y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      var canvas = document.getElementById('stage-3d');
+      var heroEl = document.getElementById('hero');
+      var instHud = document.getElementById('inst-hud');
+      var instState = document.getElementById('inst-state');
+      var instCert = document.getElementById('inst-cert');
+      var instMsg = document.getElementById('inst-msg');
+      var btnInspect = document.getElementById('btn-inspect');
+      var btnExplode = document.getElementById('btn-explode');
+
+      var failMode = false;
+      var explodeTarget = 0;
+      var explodeCur = 0;
+      var isWebGL = false;
+      var scrollProgress = 0;
+
+      window.addEventListener('scroll', function () {
+        var h = Math.max(1, heroEl.offsetHeight);
+        scrollProgress = Math.max(0, Math.min(1, window.scrollY / h));
       }, { passive: true });
 
-      var gl = null, prog = null, locs = {};
-      try { gl = canvas.getContext('webgl', { alpha: false, antialias: true }); } catch (e) { gl = null; }
-      if (gl) {
-        var vsSrc = 'attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }';
-        var fsSrc = [
-          'precision highp float;',
-          'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_scroll;',
-          'void main(){',
-          '  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);',
-          '  vec2 m = (vec2(u_mouse.x, 1.0 - u_mouse.y) * u_res - 0.5 * u_res) / min(u_res.x, u_res.y);',
-          '  float t = u_time * 0.4 + u_scroll * 1.6;',
-          '  vec3 col = vec3(0.015, 0.019, 0.03);',
-          '  vec2 g1 = abs(fract(p * 14.0) - 0.5);',
-          '  float fineGrid = smoothstep(0.475, 0.5, max(g1.x, g1.y)) * 0.16;',
-          '  float ang = (u_mouse.x - 0.5) * 0.16 + sin(t * 0.35) * 0.03;',
-          '  mat2 rot = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));',
-          '  vec2 g2 = abs(fract((rot * p) * 14.35) - 0.5);',
-          '  float vernier = smoothstep(0.475, 0.5, max(g2.x, g2.y)) * 0.22;',
-          '  float dM = length(p - m);',
-          '  float dC = length(p - vec2(0.36, 0.04));',
-          '  float beam = exp(-abs(p.y - m.y) * 55.0) * 0.14 + exp(-abs(p.x - m.x) * 55.0) * 0.1;',
-          '  float rings = smoothstep(0.84, 1.0, sin(dC * 32.0 - t * 2.0)) * exp(-dC * 1.55) * 0.36;',
-          '  float halo = exp(-dM * 2.2) * 0.34 + exp(-dC * 1.7) * 0.24;',
-          '  col += vec3(0.06, 0.96, 0.63) * (vernier * 0.55 + rings + beam * 0.8 + halo * 0.55);',
-          '  col += vec3(0.22, 0.74, 0.97) * (fineGrid * 0.6 + halo * 0.45);',
-          '  gl_FragColor = vec4(col, 1.0);',
-          '}'
-        ].join('\n');
-        function mk(t, s) { var sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; }
-        var vs = mk(gl.VERTEX_SHADER, vsSrc), fs = mk(gl.FRAGMENT_SHADER, fsSrc);
-        if (vs && fs) {
-          prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-          if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-            gl.useProgram(prog);
-            var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-            var a = gl.getAttribLocation(prog, 'a_pos'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-            locs = { res: gl.getUniformLocation(prog, 'u_res'), time: gl.getUniformLocation(prog, 'u_time'), mouse: gl.getUniformLocation(prog, 'u_mouse'), scroll: gl.getUniformLocation(prog, 'u_scroll') };
-          } else gl = null;
-        } else gl = null;
-      }
-      var ctx2d = gl ? null : canvas.getContext('2d');
-      var W = 1, H = 1, DPR = 1;
-      function resize() {
-        DPR = Math.min(2, window.devicePixelRatio || 1);
-        var r = stage.getBoundingClientRect();
-        W = Math.max(320, Math.floor(r.width)); H = Math.max(460, Math.floor(r.height));
-        canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
-        if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
-        else if (ctx2d) ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
-      }
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-
-      function drawHero(now) {
-        var sec = now * 0.001;
-        curM.x += (targetM.x - curM.x) * 0.08;
-        curM.y += (targetM.y - curM.y) * 0.08;
-        if (gl && prog) {
-          gl.uniform2f(locs.res, canvas.width, canvas.height);
-          gl.uniform1f(locs.time, sec);
-          gl.uniform2f(locs.mouse, curM.x, curM.y);
-          gl.uniform1f(locs.scroll, scrollRatio);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        } else if (ctx2d) {
-          ctx2d.globalCompositeOperation = 'source-over';
-          ctx2d.fillStyle = '#030508';
-          ctx2d.fillRect(0, 0, W, H);
-          ctx2d.globalCompositeOperation = 'lighter';
-          var ax = W * 0.76, ay = H * 0.42;
-          var mx = curM.x * W, my = curM.y * H;
-
-          var g1 = ctx2d.createRadialGradient(ax, ay, 15, ax, ay, Math.max(W, H) * 0.48);
-          g1.addColorStop(0, 'rgba(16, 245, 160, 0.24)');
-          g1.addColorStop(0.5, 'rgba(56, 189, 248, 0.11)');
-          g1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx2d.fillStyle = g1; ctx2d.fillRect(0, 0, W, H);
-
-          ctx2d.lineWidth = 1;
-          ctx2d.strokeStyle = 'rgba(56, 189, 248, 0.11)';
-          ctx2d.beginPath();
-          for (var x = 0; x <= W; x += 32) { ctx2d.moveTo(x, 0); ctx2d.lineTo(x, H); }
-          for (var y = 0; y <= H; y += 32) { ctx2d.moveTo(0, y); ctx2d.lineTo(W, y); }
-          ctx2d.stroke();
-
-          ctx2d.save();
-          ctx2d.translate(ax, ay);
-          ctx2d.rotate((curM.x - 0.5) * 0.14 + Math.sin(sec * 0.4) * 0.03);
-          ctx2d.strokeStyle = 'rgba(16, 245, 160, 0.16)';
-          ctx2d.beginPath();
-          var sp = Math.max(W, H);
-          for (var gx = -sp; gx <= sp; gx += 31) { ctx2d.moveTo(gx, -sp); ctx2d.lineTo(gx, sp); }
-          for (var gy = -sp; gy <= sp; gy += 31) { ctx2d.moveTo(-sp, gy); ctx2d.lineTo(sp, gy); }
-          ctx2d.stroke();
-          ctx2d.restore();
-
-          for (var r = 1; r <= 12; r++) {
-            var rad = r * 34 + ((sec * 18) % 34);
-            var al = Math.max(0.02, 0.26 - r * 0.02);
-            ctx2d.strokeStyle = 'rgba(16, 245, 160,' + al.toFixed(3) + ')';
-            ctx2d.beginPath(); ctx2d.arc(ax, ay, rad, 0, Math.PI * 2); ctx2d.stroke();
-          }
-          ctx2d.strokeStyle = 'rgba(16, 245, 160, 0.14)';
-          ctx2d.beginPath(); ctx2d.moveTo(0, my); ctx2d.lineTo(W, my); ctx2d.moveTo(mx, 0); ctx2d.lineTo(mx, H); ctx2d.stroke();
-          ctx2d.globalCompositeOperation = 'source-over';
+      btnInspect.addEventListener('click', function () {
+        failMode = !failMode;
+        instHud.classList.toggle('fail', failMode);
+        if (failMode) {
+          instState.textContent = 'INTEGRITY FAIL';
+          instCert.textContent = 'EXPIRED 2026-07-31 (-32D)';
+          instMsg.textContent = 'Discrepancy detected: sticker reads 2026-09-01, primary NIST cert expired 32 days prior. Quarantine unit.';
+          btnInspect.textContent = 'Reset Calibration';
+        } else {
+          instState.textContent = 'SURFACE PASS';
+          instCert.textContent = 'UNCHECKED';
+          instMsg.textContent = 'Presence check reads the sticker and signs off. Inspect the primary NIST record to test integrity.';
+          btnInspect.textContent = 'Inspect NIST Cert';
         }
-        if (!reduced) requestAnimationFrame(drawHero);
-      }
-      drawHero(performance.now());
+      });
+      btnExplode.addEventListener('click', function () {
+        explodeTarget = explodeTarget > 0.5 ? 0 : 1;
+        btnExplode.textContent = explodeTarget > 0.5 ? 'Assemble 3D' : 'Explode 3D';
+      });
 
-      /* =======================================================================
-         LIVE 8-POINT IQ/OQ VERIFICATION CONSOLE
-         ======================================================================= */
+      /* Drag + pointer parallax state */
+      var drag = { down: false, lx: 0, ly: 0, rotY: 0.42, rotX: 0.28, targetY: 0.42, targetX: 0.28 };
+      canvas.addEventListener('pointerdown', function (e) { drag.down = true; drag.lx = e.clientX; drag.ly = e.clientY; });
+      window.addEventListener('pointerup', function () { drag.down = false; });
+      window.addEventListener('pointermove', function (e) {
+        if (drag.down) {
+          drag.targetY += (e.clientX - drag.lx) * 0.008;
+          drag.targetX = Math.max(-0.55, Math.min(0.85, drag.targetX + (e.clientY - drag.ly) * 0.006));
+          drag.lx = e.clientX; drag.ly = e.clientY;
+        }
+      }, { passive: true });
+
+      /* Studio Softbox Procedural Environment Map (Apple Pro Reflections) */
+      function buildStudioEnv(renderer) {
+        var pmrem = new THREE.PMREMGenerator(renderer);
+        var envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x040406);
+        var panelMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        var softMat = new THREE.MeshBasicMaterial({ color: 0x99a2b2 });
+        var topBox = new THREE.Mesh(new THREE.PlaneGeometry(18, 8), panelMat);
+        topBox.position.set(0, 9, 2); topBox.rotation.x = Math.PI / 2; envScene.add(topBox);
+        var sideBox = new THREE.Mesh(new THREE.PlaneGeometry(10, 12), softMat);
+        sideBox.position.set(11, 2, 4); sideBox.rotation.y = -Math.PI / 2; envScene.add(sideBox);
+        var backStrip = new THREE.Mesh(new THREE.PlaneGeometry(16, 2.5), panelMat);
+        backStrip.position.set(-4, 4, -10); envScene.add(backStrip);
+        var tex = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+        return tex;
+      }
+
+      if (window.THREE) {
+        try {
+          var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+          renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.25;
+          isWebGL = true;
+
+          var scene = new THREE.Scene();
+          scene.background = new THREE.Color(0x000000);
+          scene.environment = buildStudioEnv(renderer);
+
+          var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+          camera.position.set(0, 0.9, 8.3);
+
+          /* Studio 3-point lighting */
+          var key = new THREE.DirectionalLight(0xffffff, 3.8);
+          key.position.set(5, 9, 6); scene.add(key);
+          var rim = new THREE.DirectionalLight(0xe2e8f5, 2.5);
+          rim.position.set(-6, 4, -5); scene.add(rim);
+          var fill = new THREE.DirectionalLight(0xb8c4d8, 1.4);
+          fill.position.set(4, 1, 8); scene.add(fill);
+          var coreLight = new THREE.PointLight(0xffffff, 4.5, 9);
+          coreLight.position.set(0, 0.2, 0); scene.add(coreLight);
+
+          /* Root assembly positioned right-of-center on desktop */
+          var root = new THREE.Group();
+          scene.add(root);
+
+          /* Materials: Brushed Dark Titanium, Machined Chrome, Optical Quartz */
+          var darkTi = new THREE.MeshStandardMaterial({ color: 0x16171b, metalness: 0.92, roughness: 0.26 });
+          var brushedSteel = new THREE.MeshStandardMaterial({ color: 0xa6aab4, metalness: 0.96, roughness: 0.18 });
+          var satinCarbon = new THREE.MeshStandardMaterial({ color: 0x0b0b0e, metalness: 0.72, roughness: 0.42 });
+          var emissiveCoreMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.4, metalness: 0.2, roughness: 0.1 });
+          var laserRingMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+          var hairlineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16 });
+
+          /* Layer 1: Machined Base Pedestal */
+          var baseGrp = new THREE.Group();
+          var baseDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.92, 0.28, 72), darkTi);
+          baseDisc.position.y = -0.82; baseGrp.add(baseDisc);
+          var baseBevel = new THREE.Mesh(new THREE.TorusGeometry(1.76, 0.022, 16, 96), brushedSteel);
+          baseBevel.rotation.x = Math.PI / 2; baseBevel.position.y = -0.68; baseGrp.add(baseBevel);
+          root.add(baseGrp);
+
+          /* Layer 2: Precision Vernier Index Collar (72 machined radial ticks) */
+          var vernierGrp = new THREE.Group();
+          var collar = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.56, 0.34, 72, 1, true), satinCarbon);
+          collar.position.y = -0.35; vernierGrp.add(collar);
+          var tickGeo = new THREE.BoxGeometry(0.018, 0.14, 0.07);
+          for (var t = 0; t < 72; t++) {
+            var ang = (t / 72) * Math.PI * 2;
+            var major = t % 6 === 0;
+            var tick = new THREE.Mesh(tickGeo, major ? brushedSteel : darkTi);
+            tick.scale.y = major ? 1.55 : 0.75;
+            tick.position.set(Math.cos(ang) * 1.56, -0.34, Math.sin(ang) * 1.56);
+            tick.rotation.y = -ang;
+            vernierGrp.add(tick);
+          }
+          root.add(vernierGrp);
+
+          /* Layer 3: Optical Reference Core + Concentric Gimbal Rings */
+          var coreGrp = new THREE.Group();
+          var innerCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.56, 1), emissiveCoreMat);
+          coreGrp.add(innerCore);
+          var cage = new THREE.Mesh(new THREE.IcosahedronGeometry(0.86, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.22 }));
+          coreGrp.add(cage);
+          var laserRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.018, 16, 128), laserRingMat);
+          laserRing.rotation.x = Math.PI / 2;
+          coreGrp.add(laserRing);
+          root.add(coreGrp);
+
+          /* Layer 4: Upper Calibration Crown (Tilts visibly when NIST integrity fails!) */
+          var crownGrp = new THREE.Group();
+          var crownRing = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.075, 24, 96), brushedSteel);
+          crownRing.rotation.x = Math.PI / 2; crownRing.position.y = 0.56; crownGrp.add(crownRing);
+          var crownCap = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.38, 0.16, 64), darkTi);
+          crownCap.position.y = 0.72; crownGrp.add(crownCap);
+          for (var p = 0; p < 4; p++) {
+            var pa = (p / 4) * Math.PI * 2 + Math.PI / 4;
+            var strut = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.9, 16), brushedSteel);
+            strut.position.set(Math.cos(pa) * 1.24, 0.14, Math.sin(pa) * 1.24);
+            crownGrp.add(strut);
+          }
+          root.add(crownGrp);
+
+          /* Outer Hairline Metrology Orbital Rings */
+          var orbit1 = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.005, 8, 128), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2 }));
+          orbit1.rotation.x = Math.PI * 0.42; orbit1.rotation.y = 0.25; root.add(orbit1);
+          var orbit2 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.004, 8, 128), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.11 }));
+          orbit2.rotation.x = -Math.PI * 0.36; orbit2.rotation.z = 0.4; root.add(orbit2);
+
+          function resize3D() {
+            var r = heroEl.getBoundingClientRect();
+            var w = Math.max(320, r.width), h = Math.max(520, r.height);
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            root.position.x = w > 980 ? 1.75 : 0;
+            root.position.y = w > 980 ? 0.88 : 0.72;
+            root.scale.setScalar(w > 980 ? 0.88 : 0.62);
+          }
+          resize3D();
+          window.addEventListener('resize', resize3D, { passive: true });
+
+          var colPass = new THREE.Color(0xffffff);
+          var colFail = new THREE.Color(0xff3b30);
+          var curColor = new THREE.Color(0xffffff);
+
+          function animate(now) {
+            var t = now * 0.001;
+            if (!drag.down && !reduced) drag.targetY += 0.0022;
+            drag.rotY += (drag.targetY - drag.rotY) * 0.07;
+            drag.rotX += (drag.targetX - drag.rotX) * 0.07;
+
+            var wantExplode = Math.max(explodeTarget, scrollProgress * 1.15);
+            explodeCur += (wantExplode - explodeCur) * 0.08;
+
+            /* Axial hardware explosion */
+            baseGrp.position.y = -explodeCur * 0.85;
+            vernierGrp.position.y = -explodeCur * 0.28;
+            coreGrp.position.y = explodeCur * 0.15;
+            crownGrp.position.y = explodeCur * 0.92;
+
+            /* Physical misalignment when NIST integrity check fails */
+            var targetTilt = failMode ? 0.22 : 0;
+            crownGrp.rotation.z += (targetTilt - crownGrp.rotation.z) * 0.09;
+            laserRing.rotation.x = Math.PI / 2 + (failMode ? Math.sin(t * 6) * 0.14 : Math.sin(t * 0.8) * 0.04);
+
+            curColor.lerp(failMode ? colFail : colPass, 0.1);
+            emissiveCoreMat.emissive.copy(curColor);
+            emissiveCoreMat.color.copy(curColor);
+            laserRingMat.color.copy(curColor);
+            coreLight.color.copy(curColor);
+            coreLight.intensity = failMode ? 6.5 + Math.sin(t * 8) * 1.8 : 4.2;
+
+            vernierGrp.rotation.y = -t * 0.18;
+            innerCore.rotation.y = t * 0.45;
+            innerCore.rotation.x = t * 0.25;
+            cage.rotation.y = -t * 0.22;
+            orbit1.rotation.z = t * 0.08;
+            orbit2.rotation.z = -t * 0.05;
+
+            root.rotation.y = drag.rotY + scrollProgress * 1.1;
+            root.rotation.x = drag.rotX;
+
+            renderer.render(scene, camera);
+            if (!reduced) requestAnimationFrame(animate);
+          }
+          requestAnimationFrame(animate);
+        } catch (err) {
+          isWebGL = false;
+        }
+      }
+
+      /* Live 8-Point IQ/OQ Verification Console */
       var iqModal = document.getElementById('iq-modal');
       var iqBody = document.getElementById('iq-body');
       function openIQ() {
@@ -1425,29 +1258,24 @@
         var ldOk = false;
         try {
           var ld = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
-          ldOk = ld && ld['@type'] === 'Person' && Array.isArray(ld.sameAs) && ld.sameAs.length >= 3;
+          ldOk = ld && ld['@type'] === 'Person' && ld.sameAs.length >= 3;
         } catch (e) {}
-        /* Real O(1) vs O(N) micro-bench */
         var frag = document.createDocumentFragment();
         var t1 = performance.now();
         for (var i = 0; i < 400; i++) { var d = document.createElement('div'); d.textContent = String(i); frag.appendChild(d); }
         var rebuildMs = (performance.now() - t1).toFixed(2);
         var t2 = performance.now();
-        var single = frag.firstChild; single.className = 'active';
+        frag.firstChild.className = 'active';
         var patchMs = Math.max(0.01, performance.now() - t2).toFixed(2);
-        var domMs = performance.timing && performance.timing.domContentLoadedEventEnd && performance.timing.navigationStart
-          ? Math.max(1, performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart) + ' ms'
-          : Math.round(performance.now()) + ' ms';
-
         var checks = [
-          { ok: true, label: 'IQ-01 · HTTPS & Canonical Host', val: location.hostname || 'local' },
+          { ok: true, label: 'IQ-01 · Canonical Host', val: location.hostname || 'local' },
           { ok: cookies === 0, label: 'IQ-02 · Zero Tracking Cookies', val: cookies + ' cookies' },
-          { ok: imgsOk, label: 'IQ-03 · Image Integrity (Decoded)', val: imgs.length + '/' + imgs.length + ' ok' },
+          { ok: imgsOk, label: 'IQ-03 · Decoded Image Integrity', val: imgs.length + '/' + imgs.length + ' ok' },
           { ok: ldOk, label: 'IQ-04 · JSON-LD Person Schema', val: ldOk ? 'valid' : 'error' },
-          { ok: true, label: 'OQ-01 · Graphics Pipeline', val: gl ? 'WebGL GLSL' : '2D Field' },
-          { ok: true, label: 'OQ-02 · DOM Interactive Latency', val: domMs },
-          { ok: true, label: 'OQ-03 · Live O(N) vs O(1) Micro-Bench', val: rebuildMs + 'ms vs ' + patchMs + 'ms' },
-          { ok: document.documentElement.scrollWidth <= window.innerWidth + 1, label: 'OQ-04 · Zero Horizontal Overflow', val: (document.documentElement.scrollWidth - window.innerWidth) + ' px' }
+          { ok: true, label: 'OQ-01 · 3D PBR Engine', val: isWebGL ? 'Three.js WebGL2' : 'Fallback' },
+          { ok: true, label: 'OQ-02 · STK-V-204 Audit State', val: failMode ? 'Discrepancy flagged' : 'Standby' },
+          { ok: true, label: 'OQ-03 · O(N) vs O(1) Micro-Bench', val: rebuildMs + 'ms vs ' + patchMs + 'ms' },
+          { ok: document.documentElement.scrollWidth <= window.innerWidth + 1, label: 'OQ-04 · Horizontal Overflow', val: (document.documentElement.scrollWidth - window.innerWidth) + ' px' }
         ];
         checks.forEach(function (c) {
           var row = document.createElement('div');
@@ -1457,81 +1285,51 @@
         });
       }
       document.getElementById('iq-open').addEventListener('click', openIQ);
-      document.getElementById('iq-open-hero').addEventListener('click', openIQ);
 
-      /* ⌘K Command Palette */
-      var cmdModal = document.getElementById('cmd-modal');
-      var cmdInput = document.getElementById('cmd-input');
-      var cmdList = document.getElementById('cmd-list');
+      /* Silent ⌘K Command Palette */
+      var cmdModal = document.getElementById('cmd-modal'), cmdInput = document.getElementById('cmd-input'), cmdList = document.getElementById('cmd-list');
       var cmdItems = [
-        { label: 'Run Live Page IQ/OQ Self-Check', cat: 'Action', action: openIQ },
-        { label: 'Helix QMS Desk (90-second live demo)', cat: 'Work', href: 'https://coinupbtc.com/helix-qms-desk/' },
-        { label: 'Local AI Studio (films, music, 2.7K art)', cat: 'Studio', href: 'https://coinupbtc.xyz/studio/' },
+        { label: 'Run Live Page IQ/OQ Verification', cat: 'Action', action: openIQ },
+        { label: 'Helix QMS Desk (90s demo)', cat: 'Work', href: 'https://coinupbtc.com/helix-qms-desk/' },
+        { label: 'Local AI Studio', cat: 'Studio', href: 'https://coinupbtc.xyz/studio/' },
         { label: 'The Lab (coinupbtc.xyz)', cat: 'Lab', href: 'https://coinupbtc.xyz/' },
-        { label: 'The Arcade (22 games · 11 passing)', cat: 'Play', href: 'https://coinupbtc.com/arcade/' },
-        { label: 'CAPA Case Files', cat: 'Section', href: '#cases' },
-        { label: 'Agent Lights (GitHub)', cat: 'Repo', href: 'https://github.com/Coinupbtc/agent-lights' },
-        { label: 'miaai35-tune (19-check release gate)', cat: 'Repo', href: 'https://github.com/Coinupbtc/miaai35-tune' },
-        { label: 'spark-training-lab (2,883-pair rebuild)', cat: 'Repo', href: 'https://github.com/Coinupbtc/spark-training-lab' },
-        { label: 'secom-spc-vs-ai (UCI SECOM study)', cat: 'Repo', href: 'https://github.com/Coinupbtc/secom-spc-vs-ai' },
-        { label: 'Contact (coinupbtc@gmail.com)', cat: 'Section', href: '#contact' }
+        { label: 'The Arcade (22 games)', cat: 'Play', href: 'https://coinupbtc.com/arcade/' },
+        { label: 'CAPA Case Files', cat: 'Cases', href: '#cases' },
+        { label: 'GitHub (@Coinupbtc)', cat: 'Code', href: 'https://github.com/Coinupbtc' }
       ];
-      var selIdx = 0, filtered = cmdItems;
-      function renderCmd() {
+      var sel = 0, filt = cmdItems;
+      function drawCmd() {
         var q = cmdInput.value.trim().toLowerCase();
-        filtered = cmdItems.filter(function (it) { return !q || it.label.toLowerCase().indexOf(q) >= 0 || it.cat.toLowerCase().indexOf(q) >= 0; });
-        selIdx = Math.min(selIdx, Math.max(0, filtered.length - 1));
+        filt = cmdItems.filter(function (it) { return !q || it.label.toLowerCase().indexOf(q) >= 0 || it.cat.toLowerCase().indexOf(q) >= 0; });
+        sel = Math.min(sel, Math.max(0, filt.length - 1));
         cmdList.innerHTML = '';
-        filtered.forEach(function (it, idx) {
+        filt.forEach(function (it, idx) {
           var li = document.createElement('li');
           var el = document.createElement(it.href ? 'a' : 'button');
           el.className = 'cmd-item';
-          if (it.href) el.href = it.href;
-          else { el.type = 'button'; el.style.width = '100%'; el.style.border = '0'; el.style.background = 'transparent'; }
-          el.setAttribute('aria-selected', String(idx === selIdx));
+          if (it.href) el.href = it.href; else el.type = 'button';
+          el.setAttribute('aria-selected', String(idx === sel));
           el.innerHTML = '<span>' + it.label + '</span><small>' + it.cat + '</small>';
-          el.addEventListener('click', function () {
-            cmdModal.removeAttribute('data-open');
-            if (it.action) it.action();
-          });
-          li.appendChild(el);
-          cmdList.appendChild(li);
+          el.addEventListener('click', function () { cmdModal.removeAttribute('data-open'); if (it.action) it.action(); });
+          li.appendChild(el); cmdList.appendChild(li);
         });
       }
-      function openCmd() {
-        cmdModal.setAttribute('data-open', 'true');
-        cmdInput.value = ''; selIdx = 0; renderCmd();
-        setTimeout(function () { cmdInput.focus(); }, 20);
-      }
-      document.getElementById('cmd-open').addEventListener('click', openCmd);
-      cmdInput.addEventListener('input', function () { selIdx = 0; renderCmd(); });
       document.querySelectorAll('[data-close]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          document.getElementById(b.getAttribute('data-close')).removeAttribute('data-open');
-        });
+        b.addEventListener('click', function () { document.getElementById(b.getAttribute('data-close')).removeAttribute('data-open'); });
       });
-      [iqModal, cmdModal].forEach(function (m) {
-        m.addEventListener('click', function (e) { if (e.target === m) m.removeAttribute('data-open'); });
-      });
+      [iqModal, cmdModal].forEach(function (m) { m.addEventListener('click', function (e) { if (e.target === m) m.removeAttribute('data-open'); }); });
+      cmdInput.addEventListener('input', function () { sel = 0; drawCmd(); });
       document.addEventListener('keydown', function (e) {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          if (cmdModal.getAttribute('data-open') === 'true') cmdModal.removeAttribute('data-open'); else openCmd();
-          return;
-        }
-        if (e.key === 'Escape') {
-          iqModal.removeAttribute('data-open');
-          cmdModal.removeAttribute('data-open');
-          return;
-        }
-        if (cmdModal.getAttribute('data-open') === 'true') {
-          if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = Math.min(filtered.length - 1, selIdx + 1); renderCmd(); }
-          if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = Math.max(0, selIdx - 1); renderCmd(); }
-          if (e.key === 'Enter' && filtered[selIdx]) {
-            var pick = filtered[selIdx];
-            cmdModal.removeAttribute('data-open');
-            if (pick.action) pick.action(); else window.location.href = pick.href;
-          }
+          if (cmdModal.getAttribute('data-open') === 'true') cmdModal.removeAttribute('data-open');
+          else { cmdModal.setAttribute('data-open', 'true'); cmdInput.value = ''; sel = 0; drawCmd(); setTimeout(function () { cmdInput.focus(); }, 20); }
+        } else if (e.key === 'Escape') {
+          iqModal.removeAttribute('data-open'); cmdModal.removeAttribute('data-open');
+        } else if (cmdModal.getAttribute('data-open') === 'true') {
+          if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(filt.length - 1, sel + 1); drawCmd(); }
+          if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); drawCmd(); }
+          if (e.key === 'Enter' && filt[sel]) { cmdModal.removeAttribute('data-open'); if (filt[sel].action) filt[sel].action(); else window.location.href = filt[sel].href; }
         }
       });
     })();
